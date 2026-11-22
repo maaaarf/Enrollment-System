@@ -4,5 +4,5 @@ namespace Enrollment_System;
 
 public class StackADT
 {
-
+    
 }
