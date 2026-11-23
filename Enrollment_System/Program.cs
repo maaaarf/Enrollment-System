@@ -6,9 +6,8 @@ namespace Enrollment_System
     {
         public static void Main(string[] args)
         {
-            Console.WriteLine("=== Better BeSTAR System ===");
-            Console.WriteLine("[1] - Log In\n" + "[2] - Create new account\n" + "[3] - Exit\n");
-
+            Display.DisplayMenu();
+        
         }
     }
 }
