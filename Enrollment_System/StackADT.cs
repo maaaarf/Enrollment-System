@@ -6,28 +6,71 @@ public class StackADT
 {
     private string[] placeholder;
     private int index, top;
-    public void Push()
+
+    public StackADT()
     {
-        
+        placeholder = new string[5]; // the size is temporary
+        top = -1;
+    }
+    public void Push(string itemInStack)
+    {
+        if (IsFull())
+        {
+            Console.WriteLine("Error: Stack is Full!");
+        }
+        else
+        {
+            placeholder[++top] = itemInStack;
+        }
     }
 
-    public void Pop()
+    public string Pop()
     {
-        
+        if (IsEmpty())
+        {
+            return "Error: Stack is empty!";
+        }
+        else
+        {
+            string poppedItem = placeholder[top--];
+            return poppedItem;
+        }
     }
 
-    public void Peek()
+    public string Peek()
     {
-
+        if (IsEmpty())
+        {
+            return "Error: Stack is empty!";
+        }
+        else
+        {
+            return placeholder[top];        
+        }
     }
 
     public bool IsEmpty()
     {
-        return true;
+        if (top == -1)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
     }
 
     public bool IsFull()
     {
-        return true;
+        if (top == placeholder.Length - 1)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
     }
 }
+
