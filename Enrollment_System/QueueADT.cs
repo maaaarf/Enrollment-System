@@ -2,12 +2,30 @@ using System;
 
 namespace Enrollment_System;
 
-public class QueueADT
+public class QueueADT // this is a circular queue
 {
     private string[] placeholder;
     private int rear, front, count;
-    public void Enqueue()
+    
+
+    public QueueADT()
     {
+        placeholder = new string[5];
+        rear = -1;
+        front = 0; 
+        count = 0;
+    }
+    public void Enqueue(string itemInQueue)
+    {
+        if (IsFull())
+        {
+            Console.WriteLine("Queue is full!");
+        }
+        else
+        {
+            placeholder[++rear] = itemInQueue;
+            count++;
+        }
         
     }
 
@@ -18,17 +36,24 @@ public class QueueADT
 
     public void Peek() //returns only what the rear is pointing at
     {
-        
+        if (IsEmpty())
+        {
+            Console.WriteLine("Error: Queue is empty!");
+        }
+        else
+        {
+            Console.WriteLine($"Rear pointer: {placeholder[rear]}");
+        }
     }
 
-    public bool IsEmpty()
+    private bool IsEmpty()
     {
-        return true;
+        if (count == 0) { return true;} else { return false;}
     }
 
-    public bool IsFull()
+    private bool IsFull()
     {
-        return true;
+        if (count == placeholder.Length) { return true;} else { return false;}
     }
 
 
