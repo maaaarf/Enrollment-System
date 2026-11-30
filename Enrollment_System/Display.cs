@@ -26,6 +26,8 @@ namespace Enrollment_System
                     if (true)
                     {
                         //(Insert Stack).Push(MainMenu());
+                        Console.WriteLine("Logged in as: Student");
+                        break;
                     }
                 }
                 else if (userInput == "2")

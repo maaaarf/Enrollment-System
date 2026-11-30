@@ -8,16 +8,26 @@ public class StackADT
     private int index, top;
     public void Push()
     {
-        Console.WriteLine("I pushed an item to the stack");
+        
     }
 
     public void Pop()
     {
-        Console.WriteLine("I popped an item from the stack");
+        
     }
 
     public void Peek()
     {
-        Console.WriteLine("I peeked an item on top of the stack");
+
+    }
+
+    public bool IsEmpty()
+    {
+        return true;
+    }
+
+    public bool IsFull()
+    {
+        return true;
     }
 }

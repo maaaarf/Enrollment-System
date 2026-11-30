@@ -4,6 +4,8 @@ namespace Enrollment_System;
 
 public class QueueADT
 {
+    private string[] placeholder;
+    private int rear, front, count;
     public void Enqueue()
     {
         

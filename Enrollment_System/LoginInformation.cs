@@ -6,4 +6,4 @@ public class LoginInformation
 {
     private string[] adminID;
     private string[] adminPass;
-}
+}   
