@@ -40,10 +40,14 @@ public class QueueADT // this is a circular queue
         {
             Console.WriteLine("Error: Queue is empty!");
         }
-        else
+        else if (IsFull())
         {
-            Console.WriteLine($"Rear pointer: {placeholder[rear]}");
+            Console.WriteLine($"Queue is full. Most recent item in queue: {placeholder[rear]}");
         }
+        // else
+        // {
+        //     Console.WriteLine($"Rear pointer: {placeholder[rear]}");
+        // }
     }
 
     private bool IsEmpty()

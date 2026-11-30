@@ -7,12 +7,10 @@ namespace Enrollment_System
         public static void Main(string[] args)
         {
             Display.LoginMenu();
-            Console.WriteLine("should now be in the 'dashboard'");
+            Display.MainMenu();
             
-            QueueADT newobj = new QueueADT();
 
-            newobj.Enqueue("Student001");
-            newobj.Peek();
+            //experiments ni marf
 
         }
     }

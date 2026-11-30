@@ -12,14 +12,15 @@ namespace Enrollment_System
         {
             while (true)
             {
+
                 Console.WriteLine("=== Better BeSTAR System ===");
-                Console.WriteLine(
-                                  "[1] - Log In\n" + 
-                                  "[2] - Create new account\n" + 
-                                  "[3] - Exit\n"
+                Console.Write(
+                                  "[1] - Log In\n" +
+                                  "[2] - Create new account\n" +
+                                  "[3] - Exit\n" + ">>> "
                                  );
                 string userInput = Console.ReadLine();
-                
+
                 if (userInput == "1")
                 {
                     //Login
@@ -50,21 +51,37 @@ namespace Enrollment_System
         public static void MainMenu()
         {
             Console.WriteLine("=== Enrollment System ===");
-            Console.WriteLine(
+            Console.Write(
                               "[1] View Enrolled Courses\n" +
-                              "[2] Enroll Courses\n" + 
-                              "[3] View All Available Courses\n" + 
+                              "[2] Enroll Courses\n" +
+                              "[3] View All Available Courses\n" +
                               "[4] Log out\n" +
-                              "[x] Exit Program"
+                              "[x] Exit Program\n" + ">>> " // marf: I suggest to remove the exit for the main meny and instead leave it to the login section
                              );//adding some bullshit soon yea
             string userInput = Console.ReadLine();
 
+            switch (userInput)
+            {
+                case "1":
+                    Console.WriteLine("Enrolled courses tab");
+                    break;
+                case "2":
+                    Console.WriteLine("Enroll to courses tab");
+                    break;
 
+                case "3":
+                    Console.WriteLine("View all available courses");
+                    break;
 
+                case "4":
+                    Console.WriteLine("Logging out");
+                    break;
 
+                case "x":
+                    break;
+            }
         }
-
-
     }
+
 
 }
