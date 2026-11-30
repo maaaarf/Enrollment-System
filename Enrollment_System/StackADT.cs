@@ -4,6 +4,8 @@ namespace Enrollment_System;
 
 public class StackADT
 {
+    private string[] placeholder;
+    private int index, top;
     public void Push()
     {
         Console.WriteLine("I pushed an item to the stack");
