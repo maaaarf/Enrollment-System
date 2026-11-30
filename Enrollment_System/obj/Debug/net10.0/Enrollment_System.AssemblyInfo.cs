@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Enrollment_System")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+aaa5391ba627c3ceb579adfc37d6c2bf3716a503")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+becdbb390eb16c456881cf57d888b699cce5da78")]
 [assembly: System.Reflection.AssemblyProductAttribute("Enrollment_System")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Enrollment_System")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
