@@ -6,8 +6,8 @@ namespace Enrollment_System
     {
         public static void Main(string[] args)
         {
-            Display.DisplayMenu();
-        
+            
+            Display.LoginMenu();
         }
     }
 }
