@@ -35,9 +35,7 @@ namespace Enrollment_System
                         loopthing = false;
                         break;
                 }
-
                 Console.WriteLine($"Output: {output}");
-
             };
             //experiments ni marf
 
