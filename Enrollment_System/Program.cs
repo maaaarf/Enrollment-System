@@ -6,38 +6,51 @@ namespace Enrollment_System
     {
         public static void Main(string[] args)
         {
-            // Display.LoginMenu();
-            // Display.MainMenu();
-            StackADT newobj = new StackADT();
-            bool loopthing = true;
-            object output = "";
-
-            while (loopthing)
+            StackADT<Action> newobj = new StackADT<Action>();
+            newobj.Push(() => Display.MainMenu(newobj));
+            while (true)
             {
-                Console.WriteLine("Stack ADT Tester");
-                Console.Write("[1] Push\n" + "[2] Pop\n" + "[3] Peek\n" + "[x] Exit\n");
-                string userDecision = Console.ReadLine();
+                Action banana = newobj.Peek();
+                banana();
+                Console.ReadKey();
 
-                switch (userDecision)
+                if (newobj.IsEmpty())
                 {
-                    case "1":
-                        Console.Write("Enter an item to push: ");
-                        string itemToBePushed = Console.ReadLine();
-                        newobj.Push(itemToBePushed);
-                        break;
-                    case "2":
-                        output = newobj.Pop();
-                        break;
-                    case "3":
-                        output = newobj.Peek();
-                        break;
-                    case "x":
-                        loopthing = false;
-                        break;
+                    break;
                 }
-                Console.WriteLine($"Output: {output}");
-            };
-            //experiments ni marf
+            }
+
+
+
+            // bool loopthing = true;
+            // object output = "";
+
+            // while (loopthing)
+            // {
+            //     Console.WriteLine("Stack ADT Tester");
+            //     Console.Write("[1] Push\n" + "[2] Pop\n" + "[3] Peek\n" + "[x] Exit\n");
+            //     string userDecision = Console.ReadLine();
+
+            //     switch (userDecision)
+            //     {
+            //         case "1":
+            //             Console.Write("Enter an item to push: ");
+            //             string itemToBePushed = Console.ReadLine();
+            //             newobj.Push(itemToBePushed);
+            //             break;
+            //         case "2":
+            //             output = newobj.Pop();
+            //             break;
+            //         case "3":
+            //             output = newobj.Peek();
+            //             break;
+            //         case "x":
+            //             loopthing = false;
+            //             break;
+            //     }
+            //     Console.WriteLine($"Output: {output}");
+            // };
+            // //experiments ni marf
 
         }
     }

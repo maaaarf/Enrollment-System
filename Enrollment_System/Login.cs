@@ -1,4 +1,5 @@
 using System;
+using System.Text.RegularExpressions;
 
 // Stores data and login-attempt rules for one user
 class UserAccount
@@ -96,6 +97,20 @@ class AccountManager
             message = "Invalid input: Password must be at least 6 characters long.";
             return false;
         }
+        else
+        {
+            if (
+                !Regex.IsMatch(rawPassword, @"[A-Z]") ||                 //Checks if password has 1 uppercase letter
+                !Regex.IsMatch(rawPassword, @"[a-z]") ||                 //Checks if password has 1 lowercase letter
+                !Regex.IsMatch(rawPassword, @"\d")    ||                 //Checks if password has 1 digit
+                !Regex.IsMatch(rawPassword, @"[!@#$%^&*(),.?""':{}|<>]") //Checks if password has 1 special character
+               )
+            {
+                message = "Invalid input: Password must contain at least one uppercase letter, one lowercase letter, one digit, and one special character.";
+                return false;
+            }
+        }
+
 
         // Grow array if full
         if (count == accounts.Length)
@@ -195,10 +210,12 @@ class AccountManager
     }
 }
 
+
+
 // Handles console menus and reads/writes user prompts
-class Program
+public class LoginPrograms
 {
-    static void Main()
+    public static void LoginMain()
     {
         AccountManager manager = new AccountManager(startCapacity: 2);
         bool keepRunning = true;
@@ -243,11 +260,12 @@ class Program
 
     static void ShowRegisterScreen(AccountManager manager)
     {
+
         Console.WriteLine("\n--- Register ---");
         Console.Write("Username (3+ chars, no spaces): ");
         string username = Console.ReadLine();
 
-        Console.Write("Password (6+ chars): ");
+        Console.Write("Password (6+ chars, with uppercase, lowercase, digit, and special character): ");
         string password = Console.ReadLine();
 
         manager.RegisterUser(username, password, out string message);

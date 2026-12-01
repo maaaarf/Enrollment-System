@@ -2,21 +2,25 @@ using System;
 
 namespace Enrollment_System;
 
-public class StackADT
+public class StackADT<T>
 {
-    private string[] placeholder;
+    private T[] placeholder;
     private int index, top;
+
 
     public StackADT()
     {
-        placeholder = new string[5]; // the size is temporary
+        placeholder = new T[5]; // the size is temporary
         top = -1;
     }
-    public void Push(string itemInStack)
+
+
+
+    public void Push(T itemInStack)
     {
         if (IsFull())
         {
-            Console.WriteLine("Error: Stack is Full!");
+            throw new InvalidOperationException("Error: Stack is Full!");
         }
         else
         {
@@ -24,29 +28,42 @@ public class StackADT
         }
     }
 
-    public string Pop()
+    public T Pop()
     {
         if (IsEmpty())
         {
-            return "Error: Stack is empty!";
+            throw new InvalidOperationException("Error: Stack is empty!");
         }
         else
         {
-            string poppedItem = placeholder[top--];
+            T poppedItem = placeholder[top--];
             return poppedItem;
         }
     }
 
-    public string Peek()
+    public T Peek()
     {
         if (IsEmpty())
         {
-            return "Error: Stack is empty!";
+            throw new InvalidOperationException("Error: Stack is empty!");
         }
         else
         {
             return placeholder[top];        
         }
+    }
+
+        private void ResizeArray()
+    {
+        int newCapacity = placeholder.Length * 2;
+        T[] biggerArray = new T[newCapacity];
+
+        for (int i = 0; i < top + 1; i++)
+        {
+            biggerArray[i] = placeholder[i];
+        }
+
+        placeholder = biggerArray;
     }
 
     public bool IsEmpty()
