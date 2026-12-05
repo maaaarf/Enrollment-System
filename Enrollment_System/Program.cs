@@ -7,20 +7,16 @@ namespace Enrollment_System
         public static void Main(string[] args)
         {
             StackADT<Action> newobj = new StackADT<Action>();
-            newobj.Push(() => Display.MainMenu(newobj));
-            while (true)
+            Display display = new Display(newobj);
+            newobj.Push(display.MainMenu);
+
+
+            while (!newobj.IsEmpty())
             {
-                Action banana = newobj.Peek();
-                banana();
+                newobj.Peek().Invoke();
+                Console.WriteLine("Press any key to continue..." + newobj.Count());
                 Console.ReadKey();
-
-                if (newobj.IsEmpty())
-                {
-                    break;
-                }
             }
-
-
 
             // bool loopthing = true;
             // object output = "";
@@ -51,7 +47,6 @@ namespace Enrollment_System
             //     Console.WriteLine($"Output: {output}");
             // };
             // //experiments ni marf
-
         }
     }
 }

@@ -4,13 +4,19 @@ namespace Enrollment_System
 {
 
     public class Display
+    //I'll add more stuff here, just gimme a bit -enrico
     {
-        public static bool pL = true;
         public static string userInput;
-
-
-        public static void MainMenu(StackADT<Action> newobj)
+        public static StackADT<Action> newobj;
+        public Display(StackADT<Action> stack)
         {
+            newobj = stack;
+        }
+
+
+        public void MainMenu()
+        {
+            bool pL = true;
             while (pL)
             {
                 Console.WriteLine("\n=== Enrollment System ===");
@@ -27,19 +33,20 @@ namespace Enrollment_System
                 switch (userInput)
                 {
                     case "1":
-                        newobj.Push(() => EnrolledCourses(newobj));
+                        newobj.Push(EnrolledCourses);
                         pL = false;
                         break;
                     case "2":
-                        newobj.Push(() => EnrollToCourses(newobj));
+                        newobj.Push(EnrollToCourses);
                         pL = false;
                         break;
                     case "3":
-                        newobj.Push(() => ViewCourses(newobj));
+                        newobj.Push(ViewCourses);
                         pL = false;
                         break;
                     case "4":
                         Console.WriteLine("Logging out of account. . .");
+                        newobj.Pop();
                         pL = false;
                         break;
 
@@ -47,19 +54,22 @@ namespace Enrollment_System
             }
         }
 
-        public static void MainMenu()
+        public void EnrolledCourses()
         {
             Console.WriteLine("This WORKS!");
+            newobj.Pop();
         }
 
-        public static void EnrollToCourses(StackADT<Action> newobj)
+        public void EnrollToCourses()
         {
             Console.WriteLine("WOW!");
+            newobj.Pop();
         }
 
-        public static void ViewCourses(StackADT<Action> newobj)
+        public void ViewCourses()
         {
             Console.WriteLine("BALLS");
+            newobj.Pop();
         }
 
 

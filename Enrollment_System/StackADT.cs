@@ -89,5 +89,10 @@ public class StackADT<T>
             return false;
         }
     }
+
+    public int Count()
+    {
+        return top + 1;
+    }
 }
 
