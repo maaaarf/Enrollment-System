@@ -9,9 +9,29 @@ public class EnrollmentSelection
     public int StudentCount;
     public bool IsCourseFull;
 
-    // for simulation purposes, randomizing the number of students per class
-    
+    public void Enroll()
+    {
+        // if (CourseManager.CourseCapacityChecker())
+        // {
+        //     Console.WriteLine($"{CourseManager.GetCourseCodes()} is full");
+        // }
+        // else if (!CourseManager.CourseCapacityChecker())
+        // {
+        //     Console.WriteLine($"{CourseManager.GetCourseCodes()} is available. Capacity: {CourseManager.StudentCount()}");
+        // }
+    }
 
+    public bool IsEnrollable()
+    {
+        if (CourseManager.IsCourseFull())
+        {
+            return false; // means not enrollable
+        }
+        else
+        {
+            return true; // means its enrollable
+        }
+    }
 }
 
 

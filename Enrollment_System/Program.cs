@@ -18,10 +18,11 @@ namespace Enrollment_System
             //     Console.ReadKey();
             // }
 
-            CourseManager newobj = new CourseManager();
-            newobj.DisplayAllCourses();
+            // CourseManager newobj = new CourseManager();
+            // newobj.DisplayAllCourses();
 
-           
+            EnrollmentSelection newobj = new EnrollmentSelection();
+            newobj.Enroll();           
 
 
             // bool loopthing = true;

@@ -18,14 +18,13 @@ public class Course
         CourseName = coursename;
         Units = units;
         StudentCount = studentCount;
-
     }
 }
 
 public class CourseManager
 {
-    public List<Course> courseList = new List<Course>();
-    private static Random rand = new Random();
+    public static List<Course> courseList = new List<Course>();
+    private static Random rand = new Random(); // for simulation purposes, randomizing the number of students per class
     public void CourseLoader()
     {
         courseList.Add(new Course("DSTALGO", "Discrete Structures and Algorithms", 3, rand.Next(0, 31)));
@@ -56,11 +55,38 @@ public class CourseManager
         }
     }
 
-    public void DisplayCourseCodeOnly()
+    public static List<string> GetCourseCodes()
+    {
+        List<string> codes = new List<string>();
+
+        foreach (Course c in courseList)
+        {
+            codes.Add(c.Code);
+        }
+
+        return codes;
+    }
+
+    public static bool IsCourseFull()
     {
         foreach (Course c in courseList)
         {
-            Console.WriteLine(c.Code);
+            if(c.StudentCount >= 30)
+            {
+                return true;
+            }
         }
+
+        return false;
+    }
+
+    public static int StudentCount()
+    {
+        foreach (Course c in courseList)
+        {
+            return c.StudentCount;
+        }
+
+        return -1;
     }
 }
