@@ -7,17 +7,20 @@ namespace Enrollment_System
     //I'll add more stuff here, just gimme a bit -enrico
     {
         public static string userInput;
-        public static StackADT<Action> newobj;
-        public Display(StackADT<Action> stack)
+        public static StackADT<Action> stack;
+        public static AccountManager accmanager;
+
+        public Display(StackADT<Action> stack, AccountManager accountManager)
         {
-            newobj = stack;
+            stack = stack;
+            accmanager = accountManager;
         }
 
 
-        public void MainMenu()
+        public static void MainMenu()
         {
-            bool pL = true;
-            while (pL)
+            bool status = true;
+            while (status)
             {
                 Console.WriteLine("\n=== Enrollment System ===");
                 Console.Write(
@@ -28,52 +31,125 @@ namespace Enrollment_System
                               ">>> " 
                              );
                 
-                userInput = Console.ReadLine();
+                object userInput = Console.ReadLine();
                 
                 switch (userInput)
                 {
                     case "1":
-                        newobj.Push(EnrolledCourses);
-                        pL = false;
+                        stack.Push(EnrolledCourses);
+                        status = false;
                         break;
                     case "2":
-                        newobj.Push(EnrollToCourses);
-                        pL = false;
+                        stack.Push(EnrollToCourses);
+                        status = false;
                         break;
                     case "3":
-                        newobj.Push(ViewCourses);
-                        pL = false;
+                        stack.Push(ViewCourses);
+                        status = false;
                         break;
                     case "4":
                         Console.WriteLine("Logging out of account. . .");
-                        newobj.Pop();
-                        pL = false;
+                        stack.Pop();
+                        status = false;
                         break;
 
                 }
             }
         }
 
-        public void EnrolledCourses()
+        public static void EnrolledCourses()
         {
             Console.WriteLine("This WORKS!");
-            newobj.Pop();
+            stack.Pop();
         }
 
-        public void EnrollToCourses()
+        public static void EnrollToCourses()
         {
             Console.WriteLine("WOW!");
-            newobj.Pop();
+            stack.Pop();
         }
 
-        public void ViewCourses()
+        public static void ViewCourses()
         {
-            Console.WriteLine("BALLS");
-            newobj.Pop();
+            Console.WriteLine("HELLOOOOOO");
+            stack.Pop();
         }
 
+                public static void LoginMain()
+        {
+            bool keepRunning = true;
+
+            while (keepRunning)
+            {
+                Console.WriteLine("\n=== Account System ===");
+                string status = accmanager.ActiveUser ?? "Guest";
+                Console.WriteLine($"Current User: {status}");
+                Console.WriteLine("1. Register");
+                Console.WriteLine("2. Login");
+                Console.WriteLine("3. Logout");
+                Console.WriteLine("4. Exit");
+                Console.Write("Select an option (1-4): ");
+
+                string choice = (Console.ReadLine() ?? "").Trim();
+
+                if (choice == "1")
+                {
+                    keepRunning = false;
+                    ShowRegisterScreen(accmanager);
+                }
+                else if (choice == "2")
+                {
+                    if (status != "Guest")
+                    {
+                        stack.Push(MainMenu);
+                        keepRunning = false;
+                        break;
+                    }
+                    ShowLoginScreen(accmanager);
+                }
+                else if (choice == "3")
+                {
+                    accmanager.LogoutUser(out string logoutMessage);
+                    Console.WriteLine(logoutMessage);
+                }
+                else if (choice == "4")
+                {
+                    keepRunning = false;
+                    Console.WriteLine("Program closed.");
+                }
+                else
+                {
+                    Console.WriteLine("Invalid input: Please choose 1, 2, 3, or 4.");
+                }
+            }
+        }
+
+        static void ShowRegisterScreen(AccountManager manager)
+        {
+            Console.WriteLine("\n--- Register ---");
+            Console.Write("Username (3+ chars, no spaces): ");
+            string username = Console.ReadLine();
+
+            Console.Write("Password (6+ chars, with uppercase, lowercase, digit, and special character): ");
+            string password = Console.ReadLine();
+
+            bool status = manager.RegisterUser(username, password, out string message);
+            Console.WriteLine(message);                
+        }
+
+        static void ShowLoginScreen(AccountManager manager)
+        {
+            Console.WriteLine("\n--- Login ---");
+            Console.Write("Username: ");
+            string username = Console.ReadLine();
+
+            Console.Write("Password: ");
+            string password = Console.ReadLine();
+
+            bool Status = manager.LoginUser(username, password, out string message);
+            Console.WriteLine(message);                
+        }
 
     }
-
 
 }

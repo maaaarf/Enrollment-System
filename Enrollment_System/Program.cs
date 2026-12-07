@@ -6,17 +6,17 @@ namespace Enrollment_System
     {
         public static void Main(string[] args)
         {
-            // StackADT<Action> newobj = new StackADT<Action>();
-            // Display display = new Display(newobj);
-            // newobj.Push(display.MainMenu);
+            StackADT<Action> stack = new StackADT<Action>();
+            AccountManager manager = new AccountManager(startCapacity: 2);
+            Display display = new Display(stack, manager);
+            stack.Push(Display.LoginMain);
 
-
-            // while (!newobj.IsEmpty())
-            // {
-            //     newobj.Peek().Invoke();
-            //     Console.WriteLine("Press any key to continue..." + newobj.Count());
-            //     Console.ReadKey();
-            // }
+            while (!stack.IsEmpty())
+            {
+                stack.Peek().Invoke();
+                Console.WriteLine("Press any key to continue..." + stack.Count());
+                Console.ReadKey();
+            }
 
             // CourseManager newobj = new CourseManager();
             // newobj.DisplayAllCourses();

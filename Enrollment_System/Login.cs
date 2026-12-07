@@ -33,7 +33,7 @@ class UserAccount
 }
 
 // Manages the dynamic array of UserAccount objects, registration, and login
-class AccountManager
+public class AccountManager
 {
     private UserAccount[] accounts;
     private int count;
@@ -207,81 +207,5 @@ class AccountManager
         }
 
         accounts = biggerArray;
-    }
-}
-
-
-
-// Handles console menus and reads/writes user prompts
-public class LoginPrograms
-{
-    public static void LoginMain()
-    {
-        AccountManager manager = new AccountManager(startCapacity: 2);
-        bool keepRunning = true;
-
-        while (keepRunning)
-        {
-            Console.WriteLine("\n=== Account System ===");
-            string status = manager.ActiveUser ?? "Guest";
-            Console.WriteLine($"Current User: {status}");
-            Console.WriteLine("1. Register");
-            Console.WriteLine("2. Login");
-            Console.WriteLine("3. Logout");
-            Console.WriteLine("4. Exit");
-            Console.Write("Select an option (1-4): ");
-
-            string choice = (Console.ReadLine() ?? "").Trim();
-
-            if (choice == "1")
-            {
-                ShowRegisterScreen(manager);
-            }
-            else if (choice == "2")
-            {
-                ShowLoginScreen(manager);
-            }
-            else if (choice == "3")
-            {
-                manager.LogoutUser(out string logoutMessage);
-                Console.WriteLine(logoutMessage);
-            }
-            else if (choice == "4")
-            {
-                keepRunning = false;
-                Console.WriteLine("Program closed.");
-            }
-            else
-            {
-                Console.WriteLine("Invalid input: Please choose 1, 2, 3, or 4.");
-            }
-        }
-    }
-
-    static void ShowRegisterScreen(AccountManager manager)
-    {
-
-        Console.WriteLine("\n--- Register ---");
-        Console.Write("Username (3+ chars, no spaces): ");
-        string username = Console.ReadLine();
-
-        Console.Write("Password (6+ chars, with uppercase, lowercase, digit, and special character): ");
-        string password = Console.ReadLine();
-
-        manager.RegisterUser(username, password, out string message);
-        Console.WriteLine(message);
-    }
-
-    static void ShowLoginScreen(AccountManager manager)
-    {
-        Console.WriteLine("\n--- Login ---");
-        Console.Write("Username: ");
-        string username = Console.ReadLine();
-
-        Console.Write("Password: ");
-        string password = Console.ReadLine();
-
-        manager.LoginUser(username, password, out string message);
-        Console.WriteLine(message);
     }
 }
