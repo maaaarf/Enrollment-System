@@ -6,6 +6,8 @@ namespace Enrollment_System
     {
         public static void Main(string[] args)
         {
+            List<Student> students = new List<Student>();
+
             StackADT<Action> stack = new StackADT<Action>();
             AccountManager manager = new AccountManager(startCapacity: 2);
             Display display = new Display(stack, manager);

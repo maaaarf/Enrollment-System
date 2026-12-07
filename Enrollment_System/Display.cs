@@ -10,9 +10,9 @@ namespace Enrollment_System
         public static StackADT<Action> stack;
         public static AccountManager accmanager;
 
-        public Display(StackADT<Action> stacks, AccountManager accountManager)
+        public Display(StackADT<Action> stack, AccountManager accountManager)
         {
-            stack = stacks;
+            stack = stack;
             accmanager = accountManager;
         }
 
@@ -28,11 +28,11 @@ namespace Enrollment_System
                               "[2] Enroll Courses\n" +
                               "[3] View All Available Courses\n" +
                               "[4] Log out\n" +
-                              ">>> " 
+                              ">>> "
                              );
-                
+
                 object userInput = Console.ReadLine();
-                
+
                 switch (userInput)
                 {
                     case "1":
@@ -49,8 +49,6 @@ namespace Enrollment_System
                         break;
                     case "4":
                         Console.WriteLine("Logging out of account. . .");
-                        accmanager.LogoutUser(out string logoutMessage);
-                        Console.WriteLine(logoutMessage);
                         stack.Pop();
                         status = false;
                         break;
@@ -77,8 +75,6 @@ namespace Enrollment_System
             stack.Pop();
         }
 
-
-        #region Login and Registration Pages 
         public static void LoginMain()
         {
             bool keepRunning = true;
@@ -99,32 +95,17 @@ namespace Enrollment_System
                 if (choice == "1")
                 {
                     keepRunning = false;
-                    Console.WriteLine("\n--- Register ---");
-                    Console.Write("Username (3+ chars, no spaces): ");
-                    string username = Console.ReadLine();
-
-                    Console.Write("Password (6+ chars, with uppercase, lowercase, digit, and special character): ");
-                    string password = Console.ReadLine();
-
-                    accmanager.RegisterUser(username, password, out string message);
-                    Console.WriteLine(message); 
+                    ShowRegisterScreen(accmanager);
                 }
                 else if (choice == "2")
                 {
-                    Console.WriteLine("\n--- Login ---");
-                    Console.Write("Username: ");
-                    string username = Console.ReadLine();
-
-                    Console.Write("Password: ");
-                    string password = Console.ReadLine();
-
-                    bool Status = accmanager.LoginUser(username, password, out string message);
-                    Console.WriteLine(message);
-                    if (Status == true)
+                    if (status != "Guest")
                     {
                         stack.Push(MainMenu);
                         keepRunning = false;
+                        break;
                     }
+                    ShowLoginScreen(accmanager);
                 }
                 else if (choice == "3")
                 {
@@ -135,7 +116,6 @@ namespace Enrollment_System
                 {
                     keepRunning = false;
                     Console.WriteLine("Program closed.");
-                    stack.Pop();
                 }
                 else
                 {
@@ -144,7 +124,33 @@ namespace Enrollment_System
             }
         }
 
-        #endregion
+        static void ShowRegisterScreen(AccountManager manager)
+        {
+            Console.WriteLine("\n--- Register ---");
+            Console.Write("Username (3+ chars, no spaces): ");
+            string username = Console.ReadLine();
+
+            Console.Write("Password (6+ chars, with uppercase, lowercase, digit, and special character): ");
+            string password = Console.ReadLine();
+
+            bool status = manager.RegisterUser(username, password, out string message);
+            Console.WriteLine(message);
+
+
+        }
+
+        static void ShowLoginScreen(AccountManager manager)
+        {
+            Console.WriteLine("\n--- Login ---");
+            Console.Write("Username: ");
+            string username = Console.ReadLine();
+
+            Console.Write("Password: ");
+            string password = Console.ReadLine();
+
+            bool Status = manager.LoginUser(username, password, out string message);
+            Console.WriteLine(message);
+        }
 
     }
 
