@@ -55,16 +55,12 @@ public class CourseManager
         }
     }
 
-    public static List<string> GetCourseCodes()
+    public static void GetCourseCodes()
     {
-        List<string> codes = new List<string>();
-
         foreach (Course c in courseList)
         {
-            codes.Add(c.Code);
+            Console.WriteLine(c.Code);
         }
-
-        return codes;
     }
 
     public static bool IsCourseFull()

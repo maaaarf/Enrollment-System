@@ -19,17 +19,19 @@ public class EnrollmentSelection
         // {
         //     Console.WriteLine($"{CourseManager.GetCourseCodes()} is available. Capacity: {CourseManager.StudentCount()}");
         // }
+        
     }
 
-    public bool IsEnrollable()
+    public void IsEnrollable()
     {
+        CourseManager.GetCourseCodes();
         if (CourseManager.IsCourseFull())
         {
-            return false; // means not enrollable
+            Console.WriteLine("Full");
         }
         else
         {
-            return true; // means its enrollable
+            Console.WriteLine("Available");
         }
     }
 }

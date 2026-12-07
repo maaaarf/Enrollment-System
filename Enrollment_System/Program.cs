@@ -22,7 +22,13 @@ namespace Enrollment_System
             // newobj.DisplayAllCourses();
 
             EnrollmentSelection newobj = new EnrollmentSelection();
-            newobj.Enroll();           
+            CourseManager testing = new CourseManager();
+            testing.CourseLoader();
+
+            // CourseManager.GetCourseCodes()´
+            newobj.IsEnrollable();
+
+            
 
 
             // bool loopthing = true;
