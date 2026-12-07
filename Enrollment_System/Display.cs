@@ -75,7 +75,9 @@ namespace Enrollment_System
             stack.Pop();
         }
 
-                public static void LoginMain()
+
+        #region Login and Registration Pages 
+        public static void LoginMain()
         {
             bool keepRunning = true;
 
@@ -116,6 +118,7 @@ namespace Enrollment_System
                 {
                     keepRunning = false;
                     Console.WriteLine("Program closed.");
+                    stack.Pop();
                 }
                 else
                 {
@@ -149,6 +152,7 @@ namespace Enrollment_System
             bool Status = manager.LoginUser(username, password, out string message);
             Console.WriteLine(message);                
         }
+        #endregion
 
     }
 
