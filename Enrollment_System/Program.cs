@@ -6,17 +6,23 @@ namespace Enrollment_System
     {
         public static void Main(string[] args)
         {
-            StackADT<Action> newobj = new StackADT<Action>();
-            Display display = new Display(newobj);
-            newobj.Push(display.MainMenu);
+            // StackADT<Action> newobj = new StackADT<Action>();
+            // Display display = new Display(newobj);
+            // newobj.Push(display.MainMenu);
 
 
-            while (!newobj.IsEmpty())
-            {
-                newobj.Peek().Invoke();
-                Console.WriteLine("Press any key to continue..." + newobj.Count());
-                Console.ReadKey();
-            }
+            // while (!newobj.IsEmpty())
+            // {
+            //     newobj.Peek().Invoke();
+            //     Console.WriteLine("Press any key to continue..." + newobj.Count());
+            //     Console.ReadKey();
+            // }
+
+            CourseManager newobj = new CourseManager();
+            newobj.DisplayAllCourses();
+
+           
+
 
             // bool loopthing = true;
             // object output = "";
