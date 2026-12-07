@@ -28,11 +28,11 @@ namespace Enrollment_System
                               "[2] Enroll Courses\n" +
                               "[3] View All Available Courses\n" +
                               "[4] Log out\n" +
-                              ">>> " 
+                              ">>> "
                              );
-                
+
                 object userInput = Console.ReadLine();
-                
+
                 switch (userInput)
                 {
                     case "1":
@@ -75,8 +75,6 @@ namespace Enrollment_System
             stack.Pop();
         }
 
-
-        #region Login and Registration Pages 
         public static void LoginMain()
         {
             bool keepRunning = true;
@@ -118,7 +116,6 @@ namespace Enrollment_System
                 {
                     keepRunning = false;
                     Console.WriteLine("Program closed.");
-                    stack.Pop();
                 }
                 else
                 {
@@ -137,7 +134,9 @@ namespace Enrollment_System
             string password = Console.ReadLine();
 
             bool status = manager.RegisterUser(username, password, out string message);
-            Console.WriteLine(message);                
+            Console.WriteLine(message);
+
+
         }
 
         static void ShowLoginScreen(AccountManager manager)
@@ -150,9 +149,8 @@ namespace Enrollment_System
             string password = Console.ReadLine();
 
             bool Status = manager.LoginUser(username, password, out string message);
-            Console.WriteLine(message);                
+            Console.WriteLine(message);
         }
-        #endregion
 
     }
 

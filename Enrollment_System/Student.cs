@@ -7,36 +7,18 @@ public class Student
     public string Name;
     public int ID;
     public string Program;
-    public string IsScholar; // maybe we can omit this
 
     public string[] EnrolledCourses;
     public string CurrentTerm;
     public string CompletedTerms;
 
-    public Student(string name, int id, string program, string scholarStatus)
+    public Student(string name, int id, string program)
     {
         Name = name;
         ID = id;
         Program = program;
-        IsScholar = scholarStatus;
     }
 }
-
-
-// class Program
-// {
-//     public static void Main(string[] args)
-//     {
-//         List<Student> students = new List<Student>();
-
-//         students.Add(new Student(Inputs.AskName(), Inputs.AskID(), Inputs.AskProgram(), Inputs.AskScholarshipStatus()));
-
-//         foreach (Student s in students)
-//         {
-//             Console.WriteLine($"{s.ID} - {s.Name} - {s.Program} - {s.IsScholar}");
-//         }
-//     }
-// }
 
 class Inputs
 {
@@ -58,23 +40,6 @@ class Inputs
         Console.Write("Enter Student Program: ");
         return Console.ReadLine();
     }
-
-    public static string AskScholarshipStatus()
-    {
-        Console.Write("Enter Scholarship Status [Y/N]: ");
-        string scholStatusInput = Console.ReadLine();
-
-        if (scholStatusInput == "Y")
-        {
-            return "Scholar";
-        }
-        else
-        {
-            return "Not a scholar.";
-        }
-    }
-
-
 }
 
 

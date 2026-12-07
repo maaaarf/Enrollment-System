@@ -4,8 +4,8 @@ namespace Enrollment_System;
 
 public class StackADT<T>
 {
-    private T[] placeholder;
-    private int index, top;
+    private static T[] placeholder;
+    private static int index, top;
 
 
     public StackADT()
