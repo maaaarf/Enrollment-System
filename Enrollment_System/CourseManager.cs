@@ -87,4 +87,35 @@ public class CourseManager
 
         return -1;
     }
+
+    public static Course FindCourse(string course)
+    {
+        foreach (Course c in courseList)
+        {
+            if (course == c.Code)
+            {
+                return c;
+            }
+        }
+
+        return null;
+    }
+
+    public static string SearchCourse(string course)
+    {
+        foreach (Course c in courseList)
+        {
+            if (course == c.Code)
+            {
+                string message = $"==========================\n" + 
+                                 $"Course: {c.Code}\n" + 
+                                 $"Course Name: {c.CourseName}\n" +
+                                 $"Units: {c.Units}\n" +
+                                 $"Students Enrolled: {c.StudentCount}";
+
+                return message;
+            }
+        }
+        return null;
+    }
 }

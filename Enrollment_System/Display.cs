@@ -35,8 +35,9 @@ namespace Enrollment_System
                               "[1] View Enrolled Courses\n" +
                               "[2] Enroll Courses\n" +
                               "[3] View All Available Courses\n" +
-                              "[4] View Student Information\n" +
-                              "[5] Log out\n" +
+                              "[4] Search Course\n" +
+                              "[5] View Student Information\n" +
+                              "[6] Log out\n" +
                               ">>> "
                              );
 
@@ -58,10 +59,16 @@ namespace Enrollment_System
                         break;
 
                     case "4":
+
+                        stack.Push(SearchSpecificCourse);
+                        status = false;
+                        break;
+
+                    case "5":
                         stack.Push(ShowStudent);
                         status = false;
                         break;
-                    case "5":
+                    case "6":
                         Console.WriteLine("Logging out of account. . .");
                         stack.Pop();
                         status = false;
@@ -71,9 +78,26 @@ namespace Enrollment_System
             }
         }
 
-        public static void EnrolledCourses()
+        public void EnrolledCourses()
         {
-            Console.WriteLine("This WORKS!");
+            Student current = FindStudent(accmanager.ActiveUser);
+
+            if (current != null && current.index != 0)
+            {
+                Console.WriteLine("\n=== Enrolled Courses ===");
+                Console.WriteLine($"Name: {current.Name}");
+                Console.WriteLine($"Courses");
+
+                for (int i = 0; i < current.index; i++)
+                {
+                    Console.WriteLine($"\t{i + 1}. {current.EnrolledCourses[i]}");    
+                }
+            }
+            else
+            {
+                Console.WriteLine("You have not enrolled into any courses.");
+            }
+
             stack.Pop();
         }
 
@@ -81,8 +105,28 @@ namespace Enrollment_System
         {
             Console.WriteLine("WOW!");
             Console.WriteLine($"Current user: {accmanager.ActiveUser}");
+
             enrollment.Enroll();
 
+            // enrollment.Enroll();
+
+            stack.Pop();
+        }
+
+        public static void SearchSpecificCourse()
+        {
+            Console.WriteLine("=== Course Search ===");
+            Console.Write("Enter Course Code to search: ");
+            string userCourseSearch = Console.ReadLine();
+
+            if (CourseManager.SearchCourse(userCourseSearch) != null)
+            {
+                Console.WriteLine(CourseManager.SearchCourse(userCourseSearch));
+            }
+            else
+            {
+                Console.WriteLine("That course does not exist!");
+            }
             stack.Pop();
         }
 
@@ -109,7 +153,7 @@ namespace Enrollment_System
                 Console.WriteLine("4. Exit");
                 Console.Write("Select an option (1-4): ");
                 string choice = (Console.ReadLine() ?? "").Trim();
-                
+
                 //Register Function
                 if (choice == "1")
                 {
@@ -122,7 +166,22 @@ namespace Enrollment_System
                     string password = Console.ReadLine();
 
                     accmanager.RegisterUser(username, password, out string message);
-                    Console.WriteLine(message); 
+                    Console.WriteLine(message);
+
+                    string answer = IsStudent();
+
+                    if (answer == "student")
+                    {
+                        ShowStudentInfoReqs(username);
+                    }
+                    else if (answer == "admin")
+                    {
+                        Console.WriteLine("Admin regist works");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Something failed in student regist");
+                    }
                 }
 
                 //Login Function
@@ -142,7 +201,7 @@ namespace Enrollment_System
                         stack.Push(MainMenu);
                         keepRunning = false;
                     }
-                    
+
                 }
 
                 else if (choice == "3")
@@ -183,7 +242,7 @@ namespace Enrollment_System
 
         string IsStudent() // asks user if they r student. True yes false no and becomes admin registration
         {
-            Console.WriteLine("Are you a student? [Y/N]: ");
+            Console.Write("Are you a student? [Y/N]: ");
             string userDecision = Console.ReadLine();
 
             if (userDecision == "Y")
@@ -202,7 +261,6 @@ namespace Enrollment_System
 
         void ShowStudent()
         {
-            Console.WriteLine("ShowStudent got called");
             Student current = FindStudent(accmanager.ActiveUser);
 
 

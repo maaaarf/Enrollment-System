@@ -9,17 +9,36 @@ public class EnrollmentSelection
     public int StudentCount;
     public bool IsCourseFull;
 
+    public static List<Student> students;
+    public static AccountManager accmanager;
+    public static CourseManager courses;
+
+    public EnrollmentSelection(List<Student> students, AccountManager accmanager, CourseManager courses)
+    {
+        EnrollmentSelection.students = students;
+        EnrollmentSelection.accmanager = accmanager;
+        EnrollmentSelection.courses = courses;
+    }
     public void Enroll()
     {
-        // if (CourseManager.CourseCapacityChecker())
-        // {
-        //     Console.WriteLine($"{CourseManager.GetCourseCodes()} is full");
-        // }
-        // else if (!CourseManager.CourseCapacityChecker())
-        // {
-        //     Console.WriteLine($"{CourseManager.GetCourseCodes()} is available. Capacity: {CourseManager.StudentCount()}");
-        // }
-        Console.WriteLine("I am enrolling");
+        Student current = FindStudent(accmanager.ActiveUser);
+
+        // Console.WriteLine($"Hello, {current.Name}");
+        Console.Write("Please type in the COURSE CODE you want to enroll in: ");
+        string userCourseCode = Console.ReadLine();
+
+        
+        if (CourseManager.FindCourse(userCourseCode) != null && current.CourseCountCheck())
+        {
+            current.AddEnrolledCourse(userCourseCode);
+            Console.WriteLine($"Successfully enrolled in: {userCourseCode}");
+            
+            CourseManager.FindCourse(userCourseCode).StudentCount++;
+        }
+        else
+        {
+            Console.WriteLine("That course does not exist.");
+        }
 
     }
 
@@ -33,6 +52,19 @@ public class EnrollmentSelection
         {
             return true; // means its enrollable
         }
+    }
+
+    Student FindStudent(string username)
+    {
+        foreach (Student s in students)
+        {
+            if (s.Username == username)
+            {
+                return s;
+            }
+        }
+
+        return null;
     }
 }
 

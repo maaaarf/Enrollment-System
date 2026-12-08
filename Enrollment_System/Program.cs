@@ -10,13 +10,13 @@ namespace Enrollment_System
 
             StackADT<Action> stack = new StackADT<Action>();
 
-            AccountManager manager = new AccountManager(startCapacity: 2);
+            AccountManager accmanager = new AccountManager(startCapacity: 2);
 
             CourseManager courses = new CourseManager();
 
-            EnrollmentSelection enrollment = new EnrollmentSelection();
+            EnrollmentSelection enrollment = new EnrollmentSelection(students, accmanager, courses);
 
-            Display display = new Display(stack, manager, students, courses, enrollment);
+            Display display = new Display(stack, accmanager, students, courses, enrollment);
 
             CourseManager.CourseLoader();
 

@@ -1,9 +1,12 @@
 using System;
+using System.Diagnostics.Contracts;
+using System.IO.Compression;
 
 namespace Enrollment_System;
 
 public class Student
 {
+    public static CourseManager courses;
     public string Username;
 
     public string Name;
@@ -11,6 +14,7 @@ public class Student
     public string Program;
 
     public string[] EnrolledCourses;
+    public int index;
     public string CurrentTerm;
     public string CompletedTerms;
 
@@ -19,6 +23,25 @@ public class Student
         Name = name;
         ID = id;
         Program = program;
+        EnrolledCourses = new string[6];
+        index = 0;
+    }
+
+    public void AddEnrolledCourse(string course)
+    {
+        EnrolledCourses[index++] = course;
+    }
+
+    public bool CourseCountCheck()
+    {
+        if (index == EnrolledCourses.Length - 1)
+        {
+            return false;
+        }
+        else
+        {
+            return true;
+        }
     }
 }
 
@@ -42,6 +65,12 @@ class Inputs
         Console.Write("Enter Student Program: ");
         return Console.ReadLine();
     }
+}
+
+class HelperFunctions
+{
+
+
 }
 
 
