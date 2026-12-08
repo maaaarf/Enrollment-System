@@ -16,7 +16,9 @@ namespace Enrollment_System
 
             EnrollmentSelection enrollment = new EnrollmentSelection(students, accmanager, courses);
 
-            Display display = new Display(stack, accmanager, students, courses, enrollment);
+            PetitionSystem petitionSystem = new PetitionSystem();
+            
+            Display display = new Display(stack, accmanager, students, courses, enrollment, petitionSystem);
 
             CourseManager.CourseLoader();
 

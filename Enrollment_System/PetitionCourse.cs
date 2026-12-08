@@ -41,21 +41,17 @@ public class Petition
     }
 }
 
+
+
 // Ruling for petition activation.
 public class PetitionSystem
 {
-    private PetitionCourse[] courses = new PetitionCourse[50];
-    private int courseCount = 0;
+    public PetitionCourse[] courses = new PetitionCourse[50];
+    public int courseCount = 0;
 
-    private Petition[] petitions = new Petition[200];
-    private int petitionCount = 0;
+    public Petition[] petitions = new Petition[200];
+    public int petitionCount = 0;
 
-    private StackADT<Action>? navigation;
-
-    public PetitionSystem(StackADT<Action>? navigationStack = null)
-    {
-        navigation = navigationStack;
-    }
 
     // Main program should integrate with this to add courses.
     public void AddCourse(PetitionCourse course)
@@ -71,58 +67,6 @@ public class PetitionSystem
         AddCourse(new PetitionCourse("CS201", "Data Structures", true, 35, 35));
         AddCourse(new PetitionCourse("CS301", "Algorithms", true, 30, 12));
         AddCourse(new PetitionCourse("GE101", "Understanding the Self", false, 50, 50));
-    }
-
-    // MAIN DISPLAY, TAKE NOTE OF THIS WHEN INTEGRATING WITH MAIN.
-    public void StudentPetitionMenu()
-    {
-        Console.WriteLine("\n=== Course Petition ===");
-        Console.WriteLine("Courses open for petition (full major subjects only):");
-
-        // Show only courses that are full AND major
-        bool found = false;
-        for (int i = 0; i < courseCount; i++)
-        {
-            if (courses[i].IsFull() && courses[i].IsMajor)
-            {
-                Console.WriteLine($"  {courses[i].Code} - {courses[i].Title}");
-                found = true;
-            }
-        }
-
-        if (!found)
-        {
-            Console.WriteLine("  None right now.");
-        }
-        else
-        {
-            Console.Write("Course code: ");
-            string code = Console.ReadLine() ?? "";
-
-            Console.Write("ID number: ");
-            string id = Console.ReadLine() ?? "";
-
-            Console.Write("Reason: ");
-            string reason = Console.ReadLine() ?? "";
-
-            Console.Write("Submit petition? (Y/N): ");
-            string confirm = Console.ReadLine() ?? "";
-
-            if (confirm.Trim().ToUpper() == "Y")
-            {
-                Console.WriteLine(SubmitPetition(id, code, reason));
-            }
-            else
-            {
-                Console.WriteLine("Petition cancelled.");
-            }
-        }
-
-        // Go back to the previous screen
-        if (navigation != null && !navigation.IsEmpty())
-        {
-            navigation.Pop();
-        }
     }
 
     // Checks the rules, saves the petition, and returns a message to show.
