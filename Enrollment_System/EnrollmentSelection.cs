@@ -7,7 +7,7 @@ public class EnrollmentSelection
 {
     public string CourseCode;
     public int StudentCount;
-    public bool IsCourseFull;
+    public bool IsFull;
 
     public static List<Student> students;
     public static AccountManager accmanager;
@@ -44,7 +44,7 @@ public class EnrollmentSelection
 
     public bool IsEnrollable()
     {
-        if (CourseManager.IsCourseFull())
+        if (CourseManager.IsAnyCourseFull())
         {
             return false; // means not enrollable
         }

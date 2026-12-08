@@ -2,36 +2,13 @@ using System;
 
 namespace Enrollment_System;
 
-// placeholder for the course class
-public class PetitionCourse
-{
-    public string Code;
-    public string Title;
-    public bool IsMajor;   // true = major subject, false = anything else
-    public int Capacity;
-    public int Enrolled;
-
-    public PetitionCourse(string code, string title, bool isMajor, int capacity, int enrolled)
-    {
-        Code = code;
-        Title = title;
-        IsMajor = isMajor;
-        Capacity = capacity;
-        Enrolled = enrolled;
-    }
-
-    public bool IsFull()
-    {
-        return Enrolled >= Capacity;
-    }
-}
-
 // for submitted petitions
 public class Petition
 {
     public string StudentId;
     public string CourseCode;
     public string Reason;
+
 
     public Petition(string studentId, string courseCode, string reason)
     {
@@ -46,28 +23,23 @@ public class Petition
 // Ruling for petition activation.
 public class PetitionSystem
 {
-    public PetitionCourse[] courses = new PetitionCourse[50];
-    public int courseCount = 0;
+
+    // public PetitionCourse[] courses = new PetitionCourse[50];
+    // public int courseCount = 0;
 
     public Petition[] petitions = new Petition[200];
     public int petitionCount = 0;
 
 
     // Main program should integrate with this to add courses.
-    public void AddCourse(PetitionCourse course)
-    {
-        courses[courseCount] = course;
-        courseCount++;
-    }
+    // public void AddCourse(PetitionCourse course)
+    // {
+    //     courses[courseCount] = course;
+    //     courseCount++;
+    // }
 
     // SAMPLE DATA. REMOVE OR EDIT WHEN INTEGRATING WITH MAIN.
-    public void LoadSampleCourses()
-    {
-        AddCourse(new PetitionCourse("CS101", "Intro to Programming", true, 40, 40));
-        AddCourse(new PetitionCourse("CS201", "Data Structures", true, 35, 35));
-        AddCourse(new PetitionCourse("CS301", "Algorithms", true, 30, 12));
-        AddCourse(new PetitionCourse("GE101", "Understanding the Self", false, 50, 50));
-    }
+    
 
     // Checks the rules, saves the petition, and returns a message to show.
     public string SubmitPetition(string studentId, string courseCode, string reason)
@@ -83,14 +55,18 @@ public class PetitionSystem
         }
 
         // Course finder 
-        PetitionCourse? course = null;
-        for (int i = 0; i < courseCount; i++)
-        {
-            if (courses[i].Code.Equals(courseCode, StringComparison.OrdinalIgnoreCase))
-            {
-                course = courses[i];
-            }
-        }
+        // PetitionCourse? course = null;
+        // for (int i = 0; i < courseCount; i++)
+        // {
+        //     if (courses[i].Code.Equals(courseCode, StringComparison.OrdinalIgnoreCase))
+        //     {
+        //         course = courses[i];
+        //     }
+        // }
+
+        Course course = CourseManager.FindCourse(courseCode);
+
+        // CourseManager.FindCourse(courseCode);
 
         if (course == null)
         {
