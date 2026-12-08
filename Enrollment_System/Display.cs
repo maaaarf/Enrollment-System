@@ -9,21 +9,23 @@ namespace Enrollment_System
         public static string userInput;
         public static StackADT<Action> stack;
         public static AccountManager accmanager;
-        private static List<Student> students;
+        public static List<Student> students;
         public static CourseManager courses;
         public static EnrollmentSelection enrollment;
 
-        public Display(StackADT<Action> stack, AccountManager accountManager, List<Student> students, CourseManager courses, EnrollmentSelection enrollment)
+
+
+        public Display(StackADT<Action> stacks, AccountManager accountManager, List<Student> student, CourseManager course, EnrollmentSelection enroll)
         {
-            Display.stack = stack;
-            Display.accmanager = accountManager;
-            Display.students = students;
-            Display.courses = courses;
-            Display.enrollment = enrollment;
+            stack = stacks;
+            accmanager = accountManager;
+            students = student;
+            courses = course;
+            enrollment = enroll;
         }
 
 
-        public static void MainMenu()
+        public void MainMenu()
         {
             bool status = true;
             while (status)
@@ -78,7 +80,6 @@ namespace Enrollment_System
         public static void EnrollToCourses()
         {
             Console.WriteLine("WOW!");
-
             Console.WriteLine($"Current user: {accmanager.ActiveUser}");
             enrollment.Enroll();
 
@@ -92,7 +93,8 @@ namespace Enrollment_System
             stack.Pop();
         }
 
-        public static void LoginMain()
+        #region Login and Registration Pages 
+        public void LoginMain()
         {
             bool keepRunning = true;
 
@@ -106,90 +108,66 @@ namespace Enrollment_System
                 Console.WriteLine("3. Logout");
                 Console.WriteLine("4. Exit");
                 Console.Write("Select an option (1-4): ");
-
                 string choice = (Console.ReadLine() ?? "").Trim();
-
+                
+                //Register Function
                 if (choice == "1")
                 {
                     keepRunning = false;
-                    ShowRegisterScreen(accmanager);
+                    Console.WriteLine("\n--- Register ---");
+                    Console.Write("Username (3+ chars, no spaces): ");
+                    string username = Console.ReadLine();
+
+                    Console.Write("Password (6+ chars, with uppercase, lowercase, digit, and special character): ");
+                    string password = Console.ReadLine();
+
+                    accmanager.RegisterUser(username, password, out string message);
+                    Console.WriteLine(message); 
                 }
+
+                //Login Function
                 else if (choice == "2")
                 {
-                    if (status != "Guest")
+                    Console.WriteLine("\n--- Login ---");
+                    Console.Write("Username: ");
+                    string username = Console.ReadLine();
+
+                    Console.Write("Password: ");
+                    string password = Console.ReadLine();
+
+                    bool Status = accmanager.LoginUser(username, password, out string message);
+                    Console.WriteLine(message);
+                    if (Status == true)
                     {
                         stack.Push(MainMenu);
                         keepRunning = false;
-                        break;
                     }
-                    ShowLoginScreen(accmanager);
+                    
                 }
+
                 else if (choice == "3")
                 {
                     accmanager.LogoutUser(out string logoutMessage);
                     Console.WriteLine(logoutMessage);
                 }
+
                 else if (choice == "4")
                 {
+                    Console.WriteLine("Program ended.");
+                    stack.Pop();
                     keepRunning = false;
-                    Console.WriteLine("Program closed.");
                 }
+
                 else
                 {
                     Console.WriteLine("Invalid input: Please choose 1, 2, 3, or 4.");
                 }
             }
         }
+        #endregion
 
-        static void ShowRegisterScreen(AccountManager manager)
-        {
-            Console.WriteLine("\n--- Register ---");
-            Console.Write("Username (3+ chars, no spaces): ");
-            string username = Console.ReadLine();
 
-            Console.Write("Password (6+ chars, with uppercase, lowercase, digit, and special character): ");
-            string password = Console.ReadLine();
-
-            bool status = manager.RegisterUser(username, password, out string message);
-            Console.WriteLine(message);
-
-            if (!status)
-            {
-                return; // only if the registration fails. Stops student generation
-            }
-
-            else
-            {
-                string answer = IsStudent();
-                if (answer == "student")
-                {
-                    ShowStudentInfoReqs(username);
-                }
-                else if (answer == "admin")
-                {
-                    Console.WriteLine("Hello admin works");
-                }
-                else
-                {
-                    Console.WriteLine("register failed something");
-                }
-            }
-        }
-
-        static void ShowLoginScreen(AccountManager manager)
-        {
-            Console.WriteLine("\n--- Login ---");
-            Console.Write("Username: ");
-            string username = Console.ReadLine();
-
-            Console.Write("Password: ");
-            string password = Console.ReadLine();
-
-            bool Status = manager.LoginUser(username, password, out string message);
-            Console.WriteLine(message);
-        }
-
-        static void ShowStudentInfoReqs(string username)
+        void ShowStudentInfoReqs(string username)
         {
             Console.WriteLine("=== Student Information ===");
             string name = Inputs.AskName();
@@ -203,7 +181,7 @@ namespace Enrollment_System
             // string name = Inputs.AskName();
         }
 
-        static string IsStudent() // asks user if they r student. True yes false no and becomes admin registration
+        string IsStudent() // asks user if they r student. True yes false no and becomes admin registration
         {
             Console.WriteLine("Are you a student? [Y/N]: ");
             string userDecision = Console.ReadLine();
@@ -222,7 +200,7 @@ namespace Enrollment_System
             }
         }
 
-        static void ShowStudent()
+        void ShowStudent()
         {
             Console.WriteLine("ShowStudent got called");
             Student current = FindStudent(accmanager.ActiveUser);
@@ -243,7 +221,7 @@ namespace Enrollment_System
             stack.Pop();
         }
 
-        static Student FindStudent(string username)
+        Student FindStudent(string username)
         {
             foreach (Student s in students)
             {
@@ -259,3 +237,4 @@ namespace Enrollment_System
     }
 
 }
+

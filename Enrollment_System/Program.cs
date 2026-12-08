@@ -20,16 +20,12 @@ namespace Enrollment_System
 
             CourseManager.CourseLoader();
 
+            stack.Push(() => display.LoginMain());
+            Console.WriteLine("Initial stack count: " + stack.Count());
 
-            
-
-            stack.Push(Display.LoginMain);
-
-            while (!stack.IsEmpty())
+            while (stack.IsEmpty() == false)
             {
                 stack.Peek().Invoke();
-                Console.WriteLine("Press any key to continue..." + stack.Count());
-                Console.ReadKey();
             }
 
             // CourseManager newobj = new CourseManager();

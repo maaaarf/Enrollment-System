@@ -68,7 +68,7 @@ public class StackADT<T>
 
     public bool IsEmpty()
     {
-        if (top == -1)
+        if ( top == -1)
         {
             return true;
         }
@@ -92,7 +92,7 @@ public class StackADT<T>
 
     public int Count()
     {
-        return top + 1;
+        return top;
     }
 }
 
