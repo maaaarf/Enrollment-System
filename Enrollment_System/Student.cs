@@ -4,6 +4,8 @@ namespace Enrollment_System;
 
 public class Student
 {
+    public string Username;
+
     public string Name;
     public int ID;
     public string Program;

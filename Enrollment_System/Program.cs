@@ -14,7 +14,11 @@ namespace Enrollment_System
 
             CourseManager courses = new CourseManager();
 
-            Display display = new Display(stack, manager, students, courses);
+            EnrollmentSelection enrollment = new EnrollmentSelection();
+
+            Display display = new Display(stack, manager, students, courses, enrollment);
+
+            CourseManager.CourseLoader();
 
 
             

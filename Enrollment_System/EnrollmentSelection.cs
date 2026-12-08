@@ -19,6 +19,8 @@ public class EnrollmentSelection
         // {
         //     Console.WriteLine($"{CourseManager.GetCourseCodes()} is available. Capacity: {CourseManager.StudentCount()}");
         // }
+        Console.WriteLine("I am enrolling");
+
     }
 
     public bool IsEnrollable()

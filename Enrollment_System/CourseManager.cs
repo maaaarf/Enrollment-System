@@ -46,7 +46,6 @@ public class CourseManager
 
     public void DisplayAllCourses()
     {
-        CourseLoader();
 
         foreach (Course c in courseList)
         {

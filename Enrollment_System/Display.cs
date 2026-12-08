@@ -10,14 +10,16 @@ namespace Enrollment_System
         public static StackADT<Action> stack;
         public static AccountManager accmanager;
         private static List<Student> students;
-        public static CourseManager courses; 
+        public static CourseManager courses;
+        public static EnrollmentSelection enrollment;
 
-        public Display(StackADT<Action> stack, AccountManager accountManager, List<Student> students, CourseManager courses)
+        public Display(StackADT<Action> stack, AccountManager accountManager, List<Student> students, CourseManager courses, EnrollmentSelection enrollment)
         {
             Display.stack = stack;
             Display.accmanager = accountManager;
             Display.students = students;
             Display.courses = courses;
+            Display.enrollment = enrollment;
         }
 
 
@@ -31,7 +33,7 @@ namespace Enrollment_System
                               "[1] View Enrolled Courses\n" +
                               "[2] Enroll Courses\n" +
                               "[3] View All Available Courses\n" +
-                              "[4] View Student Information\n" + 
+                              "[4] View Student Information\n" +
                               "[5] Log out\n" +
                               ">>> "
                              );
@@ -76,6 +78,10 @@ namespace Enrollment_System
         public static void EnrollToCourses()
         {
             Console.WriteLine("WOW!");
+
+            Console.WriteLine($"Current user: {accmanager.ActiveUser}");
+            enrollment.Enroll();
+
             stack.Pop();
         }
 
@@ -107,20 +113,6 @@ namespace Enrollment_System
                 {
                     keepRunning = false;
                     ShowRegisterScreen(accmanager);
-                    if (IsStudent() == "student")
-                    {
-                        ShowStudentInfoReqs();    
-                    }
-                    else if (IsStudent() == "admin")
-                    {
-                        continue;
-                    }
-                    else
-                    {
-                        Console.WriteLine("register failed something");
-                    }
-
-
                 }
                 else if (choice == "2")
                 {
@@ -165,6 +157,23 @@ namespace Enrollment_System
             {
                 return; // only if the registration fails. Stops student generation
             }
+
+            else
+            {
+                string answer = IsStudent();
+                if (answer == "student")
+                {
+                    ShowStudentInfoReqs(username);
+                }
+                else if (answer == "admin")
+                {
+                    Console.WriteLine("Hello admin works");
+                }
+                else
+                {
+                    Console.WriteLine("register failed something");
+                }
+            }
         }
 
         static void ShowLoginScreen(AccountManager manager)
@@ -180,7 +189,7 @@ namespace Enrollment_System
             Console.WriteLine(message);
         }
 
-        static void ShowStudentInfoReqs()
+        static void ShowStudentInfoReqs(string username)
         {
             Console.WriteLine("=== Student Information ===");
             string name = Inputs.AskName();
@@ -188,6 +197,8 @@ namespace Enrollment_System
             string program = Inputs.AskProgram();
 
             Student s = new Student(name, id, program);
+            s.Username = username;
+            Console.WriteLine(s.Username);
             students.Add(s);
             // string name = Inputs.AskName();
         }
@@ -213,11 +224,36 @@ namespace Enrollment_System
 
         static void ShowStudent()
         {
+            Console.WriteLine("ShowStudent got called");
+            Student current = FindStudent(accmanager.ActiveUser);
+
+
+            if (current != null)
+            {
+                Console.WriteLine("=== Student Information ===");
+                Console.WriteLine($"Name: {current.Name}");
+                Console.WriteLine($"ID: {current.ID}");
+                Console.WriteLine($"Program: {current.Program}");
+            }
+            else
+            {
+                Console.WriteLine("No student record found for this account.");
+            }
+
+            stack.Pop();
+        }
+
+        static Student FindStudent(string username)
+        {
             foreach (Student s in students)
             {
-                Console.WriteLine($"Student: {s.Name} - {s.ID} - {s.Program}");
+                if (s.Username == username)
+                {
+                    return s;
+                }
             }
-            stack.Pop();
+
+            return null;
         }
 
     }
