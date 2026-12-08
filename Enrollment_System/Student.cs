@@ -69,8 +69,15 @@ class Inputs
 
 class HelperFunctions
 {
-
-
+    public static bool CheckIDLength(int id)
+    {
+        if (id.ToString().Length != 8)
+        {
+            return false;
+        }
+        return true;
+        
+    }
 }
 
 

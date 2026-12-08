@@ -105,7 +105,43 @@ public class PetitionSystem
         }
 
         petitions[petitionCount] = new Petition(studentId, course.Code, reason);
+        IncreaseCourseSize(petitions[petitionCount]);
         petitionCount++;
         return "Petition submitted successfully!";
+    }
+
+    // Returns all petitions as one-liners ("code - Id - reason"), one per line, without printing.
+    // Pass in the petition list and how many are stored.
+    public string GetPetitionLines(Petition[] petitionList, int total)
+    {
+        if (total == 0)
+        {
+            return "No petitions submitted yet.";
+        }
+
+        string lines = "";
+
+        for (int i = 0; i < total; i++)
+        {
+            lines += $"{petitionList[i].CourseCode} - {petitionList[i].StudentId} - {petitionList[i].Reason}";
+
+            if (i < total - 1)
+            {
+                lines += "\n";
+            }
+        }
+
+        return lines;
+    }
+
+    // Adds 10 slots to the course of the submitted petition.
+    public void IncreaseCourseSize(Petition petition)
+    {
+        Course course = CourseManager.FindCourse(petition.CourseCode);
+
+        if (course != null)
+        {
+            course.Capacity += 10;
+        }
     }
 }

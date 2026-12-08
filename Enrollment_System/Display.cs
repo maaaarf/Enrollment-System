@@ -240,7 +240,9 @@ namespace Enrollment_System
         {
             Console.WriteLine("=== Student Information ===");
             string name = Inputs.AskName();
-            int id = Inputs.AskID();
+
+            int id = DisplayHelperFunctions.ForceCorrectID();
+            
             string program = Inputs.AskProgram();
 
             Student s = new Student(name, id, program);
@@ -432,6 +434,22 @@ namespace Enrollment_System
         }
 
         #endregion
+    }
+
+    public class DisplayHelperFunctions
+    {
+        public static int ForceCorrectID()
+        {
+            while (true)
+            {
+                int id = Inputs.AskID();
+                if (HelperFunctions.CheckIDLength(id))
+                {
+                    return id;
+                }
+                Console.WriteLine("ID must be 8 digits. Try again.");
+            }
+        }
     }
 
 }
