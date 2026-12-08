@@ -4,140 +4,39 @@ namespace Enrollment_System
 {
 
     public class Display
-    //I'll add more stuff here, just gimme a bit -enrico
     {
+        #region Initialization Stuff
         public static string userInput;
         public static StackADT<Action> stack;
         public static AccountManager accmanager;
         public static List<Student> students;
         public static CourseManager courses;
         public static EnrollmentSelection enrollment;
+        public static PetitionSystem petitionSystem;
 
 
 
-        public Display(StackADT<Action> stacks, AccountManager accountManager, List<Student> student, CourseManager course, EnrollmentSelection enroll)
+        public Display(
+                        StackADT<Action> stacks, 
+                        AccountManager accountManager, 
+                        List<Student> student, 
+                        CourseManager course, 
+                        EnrollmentSelection enroll,
+                        PetitionSystem petition
+                      )
         {
             stack = stacks;
             accmanager = accountManager;
             students = student;
             courses = course;
             enrollment = enroll;
+            petitionSystem = petition;
         }
-
-
-        public void MainMenu()
-        {
-            bool status = true;
-            while (status)
-            {
-                Console.WriteLine("\n=== Enrollment System ===");
-                Console.Write(
-                              "[1] View Enrolled Courses\n" +
-                              "[2] Enroll Courses\n" +
-                              "[3] View All Available Courses\n" +
-                              "[4] Search Course\n" +
-                              "[5] View Student Information\n" +
-                              "[6] Log out\n" +
-                              ">>> "
-                             );
-
-                object userInput = Console.ReadLine();
-
-                switch (userInput)
-                {
-                    case "1":
-                        stack.Push(EnrolledCourses);
-                        status = false;
-                        break;
-                    case "2":
-                        stack.Push(EnrollToCourses);
-                        status = false;
-                        break;
-                    case "3":
-                        stack.Push(ViewCourses);
-                        status = false;
-                        break;
-
-                    case "4":
-
-                        stack.Push(SearchSpecificCourse);
-                        status = false;
-                        break;
-
-                    case "5":
-                        stack.Push(ShowStudent);
-                        status = false;
-                        break;
-                    case "6":
-                        Console.WriteLine("Logging out of account. . .");
-                        stack.Pop();
-                        status = false;
-                        break;
-
-                }
-            }
-        }
-
-        public void EnrolledCourses()
-        {
-            Student current = FindStudent(accmanager.ActiveUser);
-
-            if (current != null && current.index != 0)
-            {
-                Console.WriteLine("\n=== Enrolled Courses ===");
-                Console.WriteLine($"Name: {current.Name}");
-                Console.WriteLine($"Courses");
-
-                for (int i = 0; i < current.index; i++)
-                {
-                    Console.WriteLine($"\t{i + 1}. {current.EnrolledCourses[i]}");    
-                }
-            }
-            else
-            {
-                Console.WriteLine("You have not enrolled into any courses.");
-            }
-
-            stack.Pop();
-        }
-
-        public static void EnrollToCourses()
-        {
-            Console.WriteLine("WOW!");
-            Console.WriteLine($"Current user: {accmanager.ActiveUser}");
-
-            enrollment.Enroll();
-
-            // enrollment.Enroll();
-
-            stack.Pop();
-        }
-
-        public static void SearchSpecificCourse()
-        {
-            Console.WriteLine("=== Course Search ===");
-            Console.Write("Enter Course Code to search: ");
-            string userCourseSearch = Console.ReadLine();
-
-            if (CourseManager.SearchCourse(userCourseSearch) != null)
-            {
-                Console.WriteLine(CourseManager.SearchCourse(userCourseSearch));
-            }
-            else
-            {
-                Console.WriteLine("That course does not exist!");
-            }
-            stack.Pop();
-        }
-
-        public static void ViewCourses()
-        {
-            Console.WriteLine("HELLOOOOOO");
-            courses.DisplayAllCourses();
-            stack.Pop();
-        }
+        #endregion
 
         #region Login and Registration Pages 
+
+
         public void LoginMain()
         {
             bool keepRunning = true;
@@ -225,7 +124,123 @@ namespace Enrollment_System
         }
         #endregion
 
+        public void MainMenu()
+        {
+            bool status = true;
+            while (status)
+            {
+                Console.WriteLine("\n=== Enrollment System ===");
+                Console.Write(
+                              "[1] View Enrolled Courses\n" +
+                              "[2] Enroll Courses\n" +
+                              "[3] View All Available Courses\n" +
+                              "[4] Search Course\n" +
+                              "[5] View Student Information\n" +
+                              "[6] Course Petitions\n" + 
+                              "[7] Log out\n" +
+                              ">>> "
+                             );
 
+                object userInput = Console.ReadLine();
+
+                switch (userInput)
+                {
+                    case "1":
+                        stack.Push(EnrolledCourses);
+                        status = false;
+                        break;
+                    case "2":
+                        stack.Push(EnrollToCourses);
+                        status = false;
+                        break;
+                    case "3":
+                        stack.Push(ViewCourses);
+                        status = false;
+                        break;
+
+                    case "4":
+                        stack.Push(SearchSpecificCourse);
+                        status = false;
+                        break;
+
+                    case "5":
+                        stack.Push(ShowStudent);
+                        status = false;
+                        break;
+                    case "6":
+                        stack.Push(StudentPetitionMenu);
+                        status = false;
+                        break;
+                    case "7":
+                        Console.WriteLine("Logging out of account. . .");
+                        stack.Pop();
+                        status = false;
+                        break;
+
+                }
+            }
+        }
+
+        public void EnrolledCourses()
+        {
+            Student current = FindStudent(accmanager.ActiveUser);
+
+            if (current != null && current.index != 0)
+            {
+                Console.WriteLine("\n=== Enrolled Courses ===");
+                Console.WriteLine($"Name: {current.Name}");
+                Console.WriteLine($"Courses");
+
+                for (int i = 0; i < current.index; i++)
+                {
+                    Console.WriteLine($"\t{i + 1}. {current.EnrolledCourses[i]}");    
+                }
+            }
+            else
+            {
+                Console.WriteLine("You have not enrolled into any courses.");
+            }
+
+            stack.Pop();
+        }
+
+        public static void EnrollToCourses()
+        {
+            Console.WriteLine("WOW!");
+            Console.WriteLine($"Current user: {accmanager.ActiveUser}");
+
+            enrollment.Enroll();
+
+            // enrollment.Enroll();
+
+            stack.Pop();
+        }
+
+        public static void SearchSpecificCourse()
+        {
+            Console.WriteLine("=== Course Search ===");
+            Console.Write("Enter Course Code to search: ");
+            string userCourseSearch = Console.ReadLine();
+
+            if (CourseManager.SearchCourse(userCourseSearch) != null)
+            {
+                Console.WriteLine(CourseManager.SearchCourse(userCourseSearch));
+            }
+            else
+            {
+                Console.WriteLine("That course does not exist!");
+            }
+            stack.Pop();
+        }
+
+        public static void ViewCourses()
+        {
+            Console.WriteLine("HELLOOOOOO");
+            courses.DisplayAllCourses();
+            stack.Pop();
+        }
+
+        #region Student Information Stuff
         void ShowStudentInfoReqs(string username)
         {
             Console.WriteLine("=== Student Information ===");
@@ -291,8 +306,87 @@ namespace Enrollment_System
 
             return null;
         }
+        #endregion
 
+        #region Student Petition Stuff
+
+
+        public void StudentPetitionMenu()
+        {
+            Console.WriteLine("\n=== Course Petitions ===");
+            Console.Write(
+                                "[1] View Courses Open for Petition\n" +
+                                "[2] Submit Petition\n" +
+                                "[3] Back to Main Menu\n" +
+                                ">>> "
+                            );
+            string userInput = Console.ReadLine() ?? "";
+
+            switch (userInput)
+            {
+                case "1":
+                    stack.Push(ViewPetitions);
+                    break;
+                case "2":
+                    stack.Push(SubmitPetitionMenu);
+                    break;
+                case "3":
+                    stack.Pop();
+                    break;
+                default:
+                    Console.WriteLine("Invalid input. Please choose 1, 2, or 3.");
+                    break;
+            }
+        }
+
+        public void ViewPetitions()
+        {
+            Console.WriteLine("\n=== View Petitions ===");
+            if (petitionSystem.petitionCount == 0)
+            {
+                Console.WriteLine("No petitions submitted yet.");
+            }
+            else
+            {
+                for (int i = 0; i < petitionSystem.courseCount; i++)
+                {
+                    if (petitionSystem.courses[i].IsFull() && petitionSystem.courses[i].IsMajor)
+                    {
+                        Console.WriteLine($"  {petitionSystem.courses[i].Code} - {petitionSystem.courses[i].Title}");
+                    }
+                }
+            }
+            stack.Pop();
+        }
+
+        public void SubmitPetitionMenu()
+        {
+            Console.WriteLine("\n=== Submit Petition ===");
+            Console.Write("Course code: ");
+            string courseCode = Console.ReadLine() ?? "";
+
+            Console.Write("ID number: ");
+            string studentId = Console.ReadLine() ?? "";
+
+            Console.Write("Reason: ");
+            string reason = Console.ReadLine() ?? "";
+
+            Console.WriteLine("\nSubmit Petition? [Y/N]: ");
+            string confirm = Console.ReadLine() ?? "";
+
+            if (confirm.Trim().ToUpper() == "Y")
+            {
+                string result = petitionSystem.SubmitPetition(studentId, courseCode, reason);
+                Console.WriteLine(result);
+            }
+            else
+            {
+                Console.WriteLine("Petition cancelled.");
+            }
+            stack.Pop();
+        }
+
+        #endregion
     }
 
 }
-
