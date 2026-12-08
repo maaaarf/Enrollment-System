@@ -4,13 +4,13 @@ namespace Enrollment_System;
 
 public class StackADT<T>
 {
-    private static T[] placeholder;
+    private static T[] StackContainer;
     private static int index, top;
 
 
     public StackADT()
     {
-        placeholder = new T[5]; // the size is temporary
+        StackContainer = new T[5]; // the size is temporary
         top = -1;
     }
 
@@ -24,7 +24,7 @@ public class StackADT<T>
         }
         else
         {
-            placeholder[++top] = itemInStack;
+            StackContainer[++top] = itemInStack;
         }
     }
 
@@ -36,7 +36,7 @@ public class StackADT<T>
         }
         else
         {
-            T poppedItem = placeholder[top--];
+            T poppedItem = StackContainer[top--];
             return poppedItem;
         }
     }
@@ -49,21 +49,21 @@ public class StackADT<T>
         }
         else
         {
-            return placeholder[top];        
+            return StackContainer[top];        
         }
     }
 
         private void ResizeArray()
     {
-        int newCapacity = placeholder.Length * 2;
+        int newCapacity = StackContainer.Length * 2;
         T[] biggerArray = new T[newCapacity];
 
         for (int i = 0; i < top + 1; i++)
         {
-            biggerArray[i] = placeholder[i];
+            biggerArray[i] = StackContainer[i];
         }
 
-        placeholder = biggerArray;
+        StackContainer = biggerArray;
     }
 
     public bool IsEmpty()
@@ -80,7 +80,7 @@ public class StackADT<T>
 
     public bool IsFull()
     {
-        if (top == placeholder.Length - 1)
+        if (top == StackContainer.Length - 1)
         {
             return true;
         }

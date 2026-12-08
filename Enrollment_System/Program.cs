@@ -6,25 +6,39 @@ namespace Enrollment_System
     {
         public static void Main(string[] args)
         {
-            List<Student> students = new List<Student>();
+            // List<Student> students = new List<Student>();
 
-            StackADT<Action> stack = new StackADT<Action>();
-            AccountManager manager = new AccountManager(startCapacity: 2);
-            Display display = new Display(stack, manager);
-            stack.Push(Display.LoginMain);
+            // StackADT<Action> stack = new StackADT<Action>();
 
-            while (!stack.IsEmpty())
-            {
-                stack.Peek().Invoke();
-                Console.WriteLine("Press any key to continue..." + stack.Count());
-                Console.ReadKey();
-            }
+            // AccountManager manager = new AccountManager(startCapacity: 2);
+
+            // Display display = new Display(stack, manager, students);
+
+            // stack.Push(Display.LoginMain);
+
+            // while (!stack.IsEmpty())
+            // {
+            //     stack.Peek().Invoke();
+            //     Console.WriteLine("Press any key to continue..." + stack.Count());
+            //     Console.ReadKey();
+            // }
 
             // CourseManager newobj = new CourseManager();
             // newobj.DisplayAllCourses();
 
-            EnrollmentSelection newobj = new EnrollmentSelection();
-            newobj.Enroll();
+            // EnrollmentSelection newobj = new EnrollmentSelection();
+            // newobj.Enroll();
+
+            // EXPERIMENTS EXPERIMENTS EXPERIMENTS EXPERIMENTS EXPERIMENTS 
+
+            FrontEnd app = new FrontEnd();
+
+            app.Stack.Push(Display.LoginMain);
+
+            while (!app.Stack.IsEmpty())
+            {
+                app.Stack.Peek().Invoke();
+            }
         }
     }
 }

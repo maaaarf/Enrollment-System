@@ -9,11 +9,13 @@ namespace Enrollment_System
         public static string userInput;
         public static StackADT<Action> stack;
         public static AccountManager accmanager;
+        private static List<Student> students;
 
-        public Display(StackADT<Action> stack, AccountManager accountManager)
+        public Display(StackADT<Action> stack, AccountManager accountManager, List<Student> students)
         {
-            stack = stack;
-            accmanager = accountManager;
+            Display.stack = stack;
+            Display.accmanager = accountManager;
+            Display.students = students;
         }
 
 
@@ -95,7 +97,7 @@ namespace Enrollment_System
                 if (choice == "1")
                 {
                     keepRunning = false;
-                    ShowRegisterScreen(accmanager);
+                    ShowRegisterScreen(accmanager, students);
                 }
                 else if (choice == "2")
                 {
@@ -124,7 +126,7 @@ namespace Enrollment_System
             }
         }
 
-        static void ShowRegisterScreen(AccountManager manager)
+        static void ShowRegisterScreen(AccountManager manager, List<Student> students)
         {
             Console.WriteLine("\n--- Register ---");
             Console.Write("Username (3+ chars, no spaces): ");
@@ -136,6 +138,18 @@ namespace Enrollment_System
             bool status = manager.RegisterUser(username, password, out string message);
             Console.WriteLine(message);
 
+            if (!status)
+            {
+                return; // only if the registration fails. Stops student generation
+            }
+
+            string name = Inputs.AskName();
+            int id = Inputs.AskID();
+            string program = Inputs.AskProgram();
+
+            Student s = new Student(name, id, program);
+            students.Add(s);
+            // string name = Inputs.AskName();
 
         }
 
