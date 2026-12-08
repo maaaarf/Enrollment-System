@@ -6,22 +6,27 @@ namespace Enrollment_System
     {
         public static void Main(string[] args)
         {
-            // List<Student> students = new List<Student>();
+            List<Student> students = new List<Student>();
 
-            // StackADT<Action> stack = new StackADT<Action>();
+            StackADT<Action> stack = new StackADT<Action>();
 
-            // AccountManager manager = new AccountManager(startCapacity: 2);
+            AccountManager manager = new AccountManager(startCapacity: 2);
 
-            // Display display = new Display(stack, manager, students);
+            CourseManager courses = new CourseManager();
 
-            // stack.Push(Display.LoginMain);
+            Display display = new Display(stack, manager, students, courses);
 
-            // while (!stack.IsEmpty())
-            // {
-            //     stack.Peek().Invoke();
-            //     Console.WriteLine("Press any key to continue..." + stack.Count());
-            //     Console.ReadKey();
-            // }
+
+            
+
+            stack.Push(Display.LoginMain);
+
+            while (!stack.IsEmpty())
+            {
+                stack.Peek().Invoke();
+                Console.WriteLine("Press any key to continue..." + stack.Count());
+                Console.ReadKey();
+            }
 
             // CourseManager newobj = new CourseManager();
             // newobj.DisplayAllCourses();
@@ -31,14 +36,17 @@ namespace Enrollment_System
 
             // EXPERIMENTS EXPERIMENTS EXPERIMENTS EXPERIMENTS EXPERIMENTS 
 
-            FrontEnd app = new FrontEnd();
+            // FrontEnd app = new FrontEnd();
 
-            app.Stack.Push(Display.LoginMain);
+            // app.Stack.Push(Display.LoginMain);
 
-            while (!app.Stack.IsEmpty())
-            {
-                app.Stack.Peek().Invoke();
-            }
+            // while (!app.Stack.IsEmpty())
+            // {
+            //     app.Stack.Peek().Invoke();
+            // }
+
+
+
         }
     }
 }

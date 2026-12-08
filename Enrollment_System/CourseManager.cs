@@ -13,7 +13,6 @@ public class Course
 
     public Course(string code, string coursename, int units, int studentCount)
     {
-
         Code = code;
         CourseName = coursename;
         Units = units;
@@ -25,7 +24,7 @@ public class CourseManager
 {
     public static List<Course> courseList = new List<Course>();
     private static Random rand = new Random(); // for simulation purposes, randomizing the number of students per class
-    public void CourseLoader()
+    public static void CourseLoader()
     {
         courseList.Add(new Course("DSTALGO", "Discrete Structures and Algorithms", 3, rand.Next(0, 31)));
         courseList.Add(new Course("COMSEC1", "Computer Component Security", 3, rand.Next(0, 31)));

@@ -10,12 +10,14 @@ namespace Enrollment_System
         public static StackADT<Action> stack;
         public static AccountManager accmanager;
         private static List<Student> students;
+        public static CourseManager courses; 
 
-        public Display(StackADT<Action> stack, AccountManager accountManager, List<Student> students)
+        public Display(StackADT<Action> stack, AccountManager accountManager, List<Student> students, CourseManager courses)
         {
             Display.stack = stack;
             Display.accmanager = accountManager;
             Display.students = students;
+            Display.courses = courses;
         }
 
 
@@ -29,7 +31,8 @@ namespace Enrollment_System
                               "[1] View Enrolled Courses\n" +
                               "[2] Enroll Courses\n" +
                               "[3] View All Available Courses\n" +
-                              "[4] Log out\n" +
+                              "[4] View Student Information\n" + 
+                              "[5] Log out\n" +
                               ">>> "
                              );
 
@@ -49,7 +52,12 @@ namespace Enrollment_System
                         stack.Push(ViewCourses);
                         status = false;
                         break;
+
                     case "4":
+                        stack.Push(ShowStudent);
+                        status = false;
+                        break;
+                    case "5":
                         Console.WriteLine("Logging out of account. . .");
                         stack.Pop();
                         status = false;
@@ -74,6 +82,7 @@ namespace Enrollment_System
         public static void ViewCourses()
         {
             Console.WriteLine("HELLOOOOOO");
+            courses.DisplayAllCourses();
             stack.Pop();
         }
 
@@ -97,7 +106,21 @@ namespace Enrollment_System
                 if (choice == "1")
                 {
                     keepRunning = false;
-                    ShowRegisterScreen(accmanager, students);
+                    ShowRegisterScreen(accmanager);
+                    if (IsStudent() == "student")
+                    {
+                        ShowStudentInfoReqs();    
+                    }
+                    else if (IsStudent() == "admin")
+                    {
+                        continue;
+                    }
+                    else
+                    {
+                        Console.WriteLine("register failed something");
+                    }
+
+
                 }
                 else if (choice == "2")
                 {
@@ -126,7 +149,7 @@ namespace Enrollment_System
             }
         }
 
-        static void ShowRegisterScreen(AccountManager manager, List<Student> students)
+        static void ShowRegisterScreen(AccountManager manager)
         {
             Console.WriteLine("\n--- Register ---");
             Console.Write("Username (3+ chars, no spaces): ");
@@ -142,15 +165,6 @@ namespace Enrollment_System
             {
                 return; // only if the registration fails. Stops student generation
             }
-
-            string name = Inputs.AskName();
-            int id = Inputs.AskID();
-            string program = Inputs.AskProgram();
-
-            Student s = new Student(name, id, program);
-            students.Add(s);
-            // string name = Inputs.AskName();
-
         }
 
         static void ShowLoginScreen(AccountManager manager)
@@ -164,6 +178,46 @@ namespace Enrollment_System
 
             bool Status = manager.LoginUser(username, password, out string message);
             Console.WriteLine(message);
+        }
+
+        static void ShowStudentInfoReqs()
+        {
+            Console.WriteLine("=== Student Information ===");
+            string name = Inputs.AskName();
+            int id = Inputs.AskID();
+            string program = Inputs.AskProgram();
+
+            Student s = new Student(name, id, program);
+            students.Add(s);
+            // string name = Inputs.AskName();
+        }
+
+        static string IsStudent() // asks user if they r student. True yes false no and becomes admin registration
+        {
+            Console.WriteLine("Are you a student? [Y/N]: ");
+            string userDecision = Console.ReadLine();
+
+            if (userDecision == "Y")
+            {
+                return "student";
+            }
+            else if (userDecision == "N")
+            {
+                return "admin";
+            }
+            else
+            {
+                return "reset";
+            }
+        }
+
+        static void ShowStudent()
+        {
+            foreach (Student s in students)
+            {
+                Console.WriteLine($"Student: {s.Name} - {s.ID} - {s.Program}");
+            }
+            stack.Pop();
         }
 
     }
