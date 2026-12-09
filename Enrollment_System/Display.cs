@@ -115,24 +115,24 @@ namespace Enrollment_System
                         stack.Push(AdminPanelMenu);
                         keepRunning = false;
                     }
+                }
 
-                    else if (choice == "3")
-                    {
-                        accmanager.LogoutUser(out string logoutMessage);
-                        Console.WriteLine(logoutMessage);
-                    }
+                else if (choice == "3")
+                {
+                    accmanager.LogoutUser(out string logoutMessage);
+                    Console.WriteLine(logoutMessage);
+                }
 
-                    else if (choice == "4")
-                    {
-                        Console.WriteLine("Program ended.");
-                        stack.Pop();
-                        keepRunning = false;
-                    }
+                else if (choice == "4")
+                {
+                    Console.WriteLine("Program ended.");
+                    stack.Pop();
+                    keepRunning = false;
+                }
 
-                    else
-                    {
-                        Console.WriteLine("Invalid input: Please choose 1, 2, 3, or 4.");
-                    }
+                else
+                {
+                    Console.WriteLine("Invalid input: Please choose 1, 2, 3, or 4.");
                 }
             }
         }
@@ -187,7 +187,8 @@ namespace Enrollment_System
                         status = false;
                         break;
                     case "7":
-                        Console.WriteLine("Logging out of account. . .");
+                        accmanager.LogoutUser(out string msg);
+                        Console.WriteLine(msg);
                         stack.Pop();
                         status = false;
                         break;
@@ -238,6 +239,7 @@ namespace Enrollment_System
                         break;
                     case "6":
                         Console.WriteLine("Logging out of account. . .");
+                        
                         stack.Pop();
                         status = false;
                         break;
