@@ -1,8 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "q4zpfP9qvUo=",
+  "dgSpecHash": "cLW0gaLnHxE=",
   "success": true,
   "projectFilePath": "/home/marfz/Documents/School/4T School Files/DSTALGO/FINALS/Enrollment_System/Enrollment_System.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "/home/marfz/.nuget/packages/microsoft.aspnetcore.app.ref/10.0.14/microsoft.aspnetcore.app.ref.10.0.14.nupkg.sha512"
+  ],
   "logs": []
 }
