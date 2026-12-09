@@ -331,11 +331,11 @@ namespace Enrollment_System
             {
                 Console.WriteLine("\n=== Enrolled Courses ===");
                 Console.WriteLine($"Name: {current.Name}");
-                Console.WriteLine($"Courses");
+                Console.WriteLine("Courses");
 
                 for (int i = 0; i < current.index; i++)
                 {
-                    Console.WriteLine("\t",current.EnrolledCourses[i]);
+                    Console.WriteLine("\t" + i + " " +  current.EnrolledCourses[i]);
                 }
             }
             stack.Pop();
