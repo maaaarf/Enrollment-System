@@ -5,7 +5,7 @@ namespace Enrollment_System;
 public class StackADT<T>
 {
     private static T[] StackContainer;
-    private static int index, top;
+    private static int top;
 
 
     public StackADT()
