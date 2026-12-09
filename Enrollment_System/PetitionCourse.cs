@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Collections;
+using System.Text;
 
 namespace Enrollment_System;
 
@@ -109,7 +110,6 @@ public class PetitionSystem
     // Pass in the petition list and how many are stored.
     public string GetPetitionLines()
     {
-        
         if (pending.IsEmpty())
         {
             return "No petitions submitted yet.";
@@ -120,11 +120,31 @@ public class PetitionSystem
         for (int i = 0; i < pending.Count(); i++)
         {
             Petition p = pending.GetAt(i);
-            lines += $"{petitions[i].CourseCode} - {petitions[i].StudentId} - {petitions[i].Reason}";
+            lines += $"{p.CourseCode} - {p.StudentId} - {p.Reason}\n";
         }
 
         return lines;
     }
+
+    public string ProcessNextPetition(bool accept)
+    {
+        if (pending.IsEmpty())
+        {
+            return "No pending petitions.";
+        }
+
+        Petition p = pending.Dequeue();
+
+        if (accept)
+        {
+            IncreaseCourseSize(p);
+            return $"Accepted: {p.CourseCode} - {p.StudentId}. Added 10 slots.";
+        }
+
+        return $"Declined: {p.CourseCode} - {p.StudentId}.";
+    }
+
+    
 
     // Adds 10 slots to the course of the submitted petition.
     public void IncreaseCourseSize(Petition petition)
