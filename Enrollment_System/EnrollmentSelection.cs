@@ -23,23 +23,83 @@ public class EnrollmentSelection
     {
         Student current = FindStudent(accmanager.ActiveUser);
 
-        // Console.WriteLine($"Hello, {current.Name}");
-        Console.Write("Please type in the COURSE CODE you want to enroll in: ");
-        string userCourseCode = Console.ReadLine();
-
-        
-        if (CourseManager.FindCourse(userCourseCode) != null && current.CourseCountCheck())
+        if (current == null)
         {
-            current.AddEnrolledCourse(userCourseCode);
-            Console.WriteLine($"Successfully enrolled in: {userCourseCode}");
-            
-            CourseManager.FindCourse(userCourseCode).StudentCount++;
+            Console.WriteLine("Only students can enroll.");
+            return;
+        }
+
+        Console.Write("Please type in the COURSE CODE you want to enroll in: ");
+        string userCourseCode = (Console.ReadLine() ?? "").Trim();
+
+        Course chosen = CourseManager.FindCourse(userCourseCode);
+
+        if (chosen == null)
+        {
+            Console.WriteLine("That course does not exist.");
+            return;
+        }
+
+        if (chosen.IsFull())
+        {
+            Console.WriteLine($"{chosen.Code} is full. You can submit a petition instead.");
+            return;
+        }
+
+        if (!current.CourseCountCheck())
+        {
+            Console.WriteLine("You can't enroll in more courses.");
+            return;
+        }
+
+        current.AddEnrolledCourse(chosen.Code);
+        chosen.StudentCount++;
+        Console.WriteLine($"Successfully enrolled in: {chosen.Code}");
+
+    }
+
+    public void Drop()
+    {
+        Student current = FindStudent(accmanager.ActiveUser);
+
+        if (current == null)
+        {
+            Console.WriteLine("Only students can drop courses.");
+            return;
+        }
+
+        if (current.index == 0)
+        {
+            Console.WriteLine("You're not enrolled in any courses.");
+            return;
+        }
+
+        Console.WriteLine("Your courses:");
+        for (int i = 0; i < current.index; i++)
+        {
+            Console.WriteLine($"  {current.EnrolledCourses[i]}");
+        }
+
+        Console.Write("Type the COURSE CODE to drop: ");
+        string code = (Console.ReadLine() ?? "").Trim();
+
+        Course chosen = CourseManager.FindCourse(code);
+
+        if (chosen == null)
+        {
+            Console.WriteLine("That course does not exist.");
+            return;
+        }
+
+        if (current.RemoveEnrolledCourse(chosen.Code))
+        {
+            chosen.StudentCount--;   // frees a slot, only after removal worked
+            Console.WriteLine($"Dropped: {chosen.Code}");
         }
         else
         {
-            Console.WriteLine("That course does not exist.");
+            Console.WriteLine("You're not enrolled in that course.");
         }
-
     }
 
     public bool IsEnrollable()
@@ -67,5 +127,3 @@ public class EnrollmentSelection
         return null;
     }
 }
-
-

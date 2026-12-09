@@ -6,7 +6,6 @@ namespace Enrollment_System;
 
 public class Student
 {
-    public static CourseManager courses;
     public string Username;
 
     public string Name;
@@ -15,9 +14,6 @@ public class Student
 
     public string[] EnrolledCourses;
     public int index;
-    public string CurrentTerm;
-    public string CompletedTerms;
-
     public Student(string name, int id, string program)
     {
         Name = name;
@@ -32,9 +28,43 @@ public class Student
         EnrolledCourses[index++] = course;
     }
 
+    public bool RemoveEnrolledCourse(string code)
+    {
+        for (int i = 0; i < index; i++)
+        {
+            if (EnrolledCourses[i].Equals(code, StringComparison.OrdinalIgnoreCase))
+            {
+                // slide everything after it one slot left
+                for (int j = i; j < index - 1; j++)
+                {
+                    EnrolledCourses[j] = EnrolledCourses[j + 1];
+                }
+
+                EnrolledCourses[index - 1] = null;   // clear the last slot
+                index--;
+                return true;   // removed
+            }
+        }
+
+        return false;   // wasn't enrolled in it
+    }
+
+    public bool HasEnrolled(string code)
+    {
+        for (int i = 0; i < index; i++)
+        {
+            if (EnrolledCourses[i].Equals(code, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public bool CourseCountCheck()
     {
-        if (index == EnrolledCourses.Length - 1)
+        if (index == EnrolledCourses.Length)
         {
             return false;
         }
@@ -56,8 +86,15 @@ class Inputs
 
     public static int AskID()
     {
+        int id;
         Console.Write("Enter Student ID: ");
-        return int.Parse(Console.ReadLine());
+
+        while (!int.TryParse(Console.ReadLine(), out id))
+        {
+            Console.Write("Numbers only. Enter Student ID: ");
+        }
+
+        return id;
     }
 
     public static string AskProgram()
@@ -76,41 +113,5 @@ class HelperFunctions
             return false;
         }
         return true;
-        
     }
 }
-
-
-
-
-
-
-// class Display
-// {
-//     public static void MainDisplay()
-//     {
-//         Console.WriteLine("=== Student Information ===");
-//         Console.WriteLine();
-//     }
-// }
-
-// class InputValidation
-// {
-//     public static bool StringInputMatch(object something)
-//     {
-
-//         if (something is string)
-//         {
-//             return true;
-//         }
-//         else
-//         {
-//             return false;
-//         }
-//     }
-
-//     // public static bool StringInputMatch(string a, string b)
-//     // {
-//     //     if 
-//     // }
-// }

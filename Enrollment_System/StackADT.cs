@@ -14,8 +14,6 @@ public class StackADT<T>
         top = -1;
     }
 
-
-
     public void Push(T itemInStack)
     {
         if (IsFull())
