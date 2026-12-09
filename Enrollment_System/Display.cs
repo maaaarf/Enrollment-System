@@ -149,10 +149,11 @@ namespace Enrollment_System
                               "[1] View Enrolled Courses\n" +
                               "[2] Enroll Courses\n" +
                               "[3] View All Available Courses\n" +
-                              "[4] Search Course\n" +
-                              "[5] View Student Information\n" +
-                              "[6] Course Petitions\n" +
-                              "[7] Log out\n" +
+                              "[4] Drop Courses\n" +
+                              "[5] Search Course\n" +
+                              "[6] View Student Information\n" +
+                              "[7] Course Petitions\n" +
+                              "[8] Log out\n" +
                               ">>> "
                              );
 
@@ -172,21 +173,24 @@ namespace Enrollment_System
                         stack.Push(ViewCourses);
                         status = false;
                         break;
-
                     case "4":
+                        stack.Push(DropCourse);
+                        status = false;
+                        break;
+                    case "5":
                         stack.Push(SearchSpecificCourse);
                         status = false;
                         break;
 
-                    case "5":
+                    case "6":
                         stack.Push(ShowStudent);
                         status = false;
                         break;
-                    case "6":
+                    case "7":
                         stack.Push(StudentPetitionMenu);
                         status = false;
                         break;
-                    case "7":
+                    case "8":
                         accmanager.LogoutUser(out string msg);
                         Console.WriteLine(msg);
                         stack.Pop();
@@ -239,7 +243,7 @@ namespace Enrollment_System
                         break;
                     case "6":
                         Console.WriteLine("Logging out of account. . .");
-                        
+
                         stack.Pop();
                         status = false;
                         break;
@@ -319,7 +323,11 @@ namespace Enrollment_System
         {
             Student current = FindStudent(accmanager.ActiveUser);
 
-            if (current != null && current.index != 0)
+            if (current == null || current.index == 0)
+            {
+                Console.WriteLine("No enrolled courses.");
+            }
+            else
             {
                 Console.WriteLine("\n=== Enrolled Courses ===");
                 Console.WriteLine($"Name: {current.Name}");
@@ -327,14 +335,9 @@ namespace Enrollment_System
 
                 for (int i = 0; i < current.index; i++)
                 {
-                    Console.WriteLine($"\t{i + 1}. {current.EnrolledCourses[i]}");
+                    Console.WriteLine("\t",current.EnrolledCourses[i]);
                 }
             }
-            else
-            {
-                Console.WriteLine("You have not enrolled into any courses.");
-            }
-
             stack.Pop();
         }
 
@@ -343,6 +346,12 @@ namespace Enrollment_System
             // Console.WriteLine($"Current user: {accmanager.ActiveUser}");
 
             enrollment.Enroll();
+            stack.Pop();
+        }
+
+        public static void DropCourse()
+        {
+            enrollment.Drop();
             stack.Pop();
         }
 
