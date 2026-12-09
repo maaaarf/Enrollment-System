@@ -64,8 +64,26 @@ public class AdminPanel
         return null;
     }
 
+    
+
     public static string GetPetition()
     {
         return petition.GetPetitionLines();
+    }
+
+    public static string PeekNextPetition()
+    {
+        if (petition.pending.IsEmpty())
+        {
+            return null; 
+        }
+
+        Petition p = petition.pending.Peek();
+        return $"{p.CourseCode} - {p.StudentId} - {p.Reason}";
+    }
+
+    public static string Process(bool accept)
+    {
+        return petition.ProcessNextPetition(accept);
     }
 }
