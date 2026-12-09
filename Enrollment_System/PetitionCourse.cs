@@ -1,4 +1,6 @@
 using System;
+using System.Linq;
+using System.Collections;
 
 namespace Enrollment_System;
 
@@ -27,19 +29,10 @@ public class PetitionSystem
     // public PetitionCourse[] courses = new PetitionCourse[50];
     // public int courseCount = 0;
 
+    public QueueADT<Petition> pending = new QueueADT<Petition>();
+
     public Petition[] petitions = new Petition[200];
     public int petitionCount = 0;
-
-
-    // Main program should integrate with this to add courses.
-    // public void AddCourse(PetitionCourse course)
-    // {
-    //     courses[courseCount] = course;
-    //     courseCount++;
-    // }
-
-    // SAMPLE DATA. REMOVE OR EDIT WHEN INTEGRATING WITH MAIN.
-    
 
     // Checks the rules, saves the petition, and returns a message to show.
     public string SubmitPetition(string studentId, string courseCode, string reason)
@@ -53,16 +46,6 @@ public class PetitionSystem
         {
             return "Invalid ID number: use numbers only (at least 4 digits).";
         }
-
-        // Course finder 
-        // PetitionCourse? course = null;
-        // for (int i = 0; i < courseCount; i++)
-        // {
-        //     if (courses[i].Code.Equals(courseCode, StringComparison.OrdinalIgnoreCase))
-        //     {
-        //         course = courses[i];
-        //     }
-        // }
 
         Course course = CourseManager.FindCourse(courseCode);
 
@@ -104,34 +87,40 @@ public class PetitionSystem
             return "The petition list is full. Please try again later.";
         }
 
-        petitions[petitionCount] = new Petition(studentId, course.Code, reason);
-        IncreaseCourseSize(petitions[petitionCount]);
+        // petitions[petitionCount] = new Petition(studentId, course.Code, reason);
+        // IncreaseCourseSize(petitions[petitionCount]);
+        // petitionCount++;
+        // return "Petition submitted successfully!";
+        
+        Petition newPetition = new Petition(studentId, course.Code, reason);
+
+        if (!pending.Enqueue(newPetition))
+        {
+            return "The petition queue is full. Please try again later.";
+        }
+
+        petitions[petitionCount] = newPetition;
         petitionCount++;
         return "Petition submitted successfully!";
     }
+    
 
     // Returns all petitions as one-liners ("code - Id - reason"), one per line, without printing.
     // Pass in the petition list and how many are stored.
     public string GetPetitionLines()
     {
-        Petition[] petitionList = new Petition[200]; // I have no idea what I did here but I js put 200
-        int total = 0;
         
-        if (total == 0)
+        if (pending.IsEmpty())
         {
             return "No petitions submitted yet.";
         }
 
         string lines = "";
 
-        for (int i = 0; i < total; i++)
+        for (int i = 0; i < pending.Count(); i++)
         {
-            lines += $"{petitionList[i].CourseCode} - {petitionList[i].StudentId} - {petitionList[i].Reason}";
-
-            if (i < total - 1)
-            {
-                lines += "\n";
-            }
+            Petition p = pending.GetAt(i);
+            lines += $"{petitions[i].CourseCode} - {petitions[i].StudentId} - {petitions[i].Reason}";
         }
 
         return lines;

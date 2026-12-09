@@ -32,25 +32,42 @@ namespace Enrollment_System
                 stack.Peek().Invoke();
             }
 
-            // CourseManager newobj = new CourseManager();
-            // newobj.DisplayAllCourses();
+            // Testing QUEUE ADT
 
-            // EnrollmentSelection newobj = new EnrollmentSelection();
-            // newobj.Enroll();
+            // QueueADT<string> q = new QueueADT<string>();
 
-            // EXPERIMENTS EXPERIMENTS EXPERIMENTS EXPERIMENTS EXPERIMENTS 
+            // q.Enqueue("Im first");
+            // q.Enqueue("Im second"); 
+            // q.Enqueue("Im third");
 
-            // FrontEnd app = new FrontEnd();
+            // Console.WriteLine(q.Peek());
+            // Console.WriteLine(q.Count()); 
 
-            // app.Stack.Push(Display.LoginMain);
+            // Console.WriteLine(q.Enqueue("Im fourth!")); 
+            // q.Dequeue();
 
-            // while (!app.Stack.IsEmpty())
+            // Console.WriteLine(q.Enqueue("Im fourth!")); 
+
+            // Console.WriteLine(q.Dequeue()); 
+            // Console.WriteLine(q.Dequeue()); 
+            // Console.WriteLine(q.Dequeue()); 
+
+            // Console.WriteLine(q.IsEmpty()); 
+
+            // try
             // {
-            //     app.Stack.Peek().Invoke();
+            //     q.Dequeue();
+            // }
+            // catch (InvalidOperationException ex)
+            // {
+            //     Console.WriteLine(ex.Message);
             // }
 
+            // Console.ReadKey(); 
 
 
+
+           
         }
     }
 }

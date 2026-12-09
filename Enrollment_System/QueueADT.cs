@@ -2,62 +2,73 @@ using System;
 
 namespace Enrollment_System;
 
-public class QueueADT // this is a circular queue
+public class QueueADT<T> // this is a circular queue
 {
-    private string[] placeholder;
-    private int rear, front, count;
+    private T[] items;
+    private int front, rear, count;
     
-
     public QueueADT()
     {
-        placeholder = new string[5];
+        items = new T[3];
         rear = -1;
         front = 0; 
         count = 0;
     }
-    public void Enqueue(string itemInQueue)
+    public bool Enqueue(T itemInQueue)
     {
         if (IsFull())
         {
-            Console.WriteLine("Queue is full!");
-        }
-        else
-        {
-            placeholder[++rear] = itemInQueue;
-            count++;
+            return false;
         }
         
+        rear = (rear + 1) % items.Length;
+        items[rear] = itemInQueue;
+        count++;
+        return true;
     }
 
-    public void Dequeue()
-    {
-        
-    }
-
-    public void Peek() //returns only what the rear is pointing at
+    public T Dequeue()
     {
         if (IsEmpty())
         {
-            Console.WriteLine("Error: Queue is empty!");
+            throw new InvalidOperationException("Error: Queue is empty!");
         }
-        else if (IsFull())
-        {
-            Console.WriteLine($"Queue is full. Most recent item in queue: {placeholder[rear]}");
-        }
-        // else
-        // {
-        //     Console.WriteLine($"Rear pointer: {placeholder[rear]}");
-        // }
+
+        T itemDequeue = items[front];
+        front = (front + 1) % items.Length;
+        count--;
+        return itemDequeue;
+
     }
 
-    private bool IsEmpty()
+    public T Peek() //returns only what the rear is pointing at
+    {
+        if (IsEmpty())
+        {
+            throw new InvalidOperationException("Error: Queue is empty!");   
+        }
+        
+        return items[front];
+    }
+
+    public T GetAt(int position)
+    {
+        return items[(front + position) % items.Length];
+    }
+
+    public int Count()
+    {
+        return count;
+    }
+
+    public bool IsEmpty()
     {
         if (count == 0) { return true;} else { return false;}
     }
 
-    private bool IsFull()
+    public bool IsFull()
     {
-        if (count == placeholder.Length) { return true;} else { return false;}
+        if (count == items.Length) { return true;} else { return false;}
     }
 
 

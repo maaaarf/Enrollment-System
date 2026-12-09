@@ -202,7 +202,7 @@ namespace Enrollment_System
                 Console.Write(
                               "[1] View All Students\n" +
                               "[2] Remove a Student\n" +
-                              "[3] View All Petitions - DOES NOT WORK. WILL CRASH SYSTEM\n" +
+                              "[3] View All Petitions\n" +
                               "[4] Log out\n" +
                               ">>> "
                              );
