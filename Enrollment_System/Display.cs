@@ -335,7 +335,7 @@ namespace Enrollment_System
 
                 for (int i = 0; i < current.index; i++)
                 {
-                    Console.WriteLine("\t" + i + " " +  current.EnrolledCourses[i]);
+                    Console.WriteLine("\t" + i + "." + " " + current.EnrolledCourses[i]);
                 }
             }
             stack.Pop();
