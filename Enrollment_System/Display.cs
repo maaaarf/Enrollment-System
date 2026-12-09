@@ -1,5 +1,8 @@
 using System;
+using System.Data;
+using System.Diagnostics;
 using System.IO.Compression;
+using System.Net;
 
 namespace Enrollment_System
 {
@@ -203,7 +206,9 @@ namespace Enrollment_System
                               "[1] View All Students\n" +
                               "[2] Remove a Student\n" +
                               "[3] View All Petitions\n" +
-                              "[4] Log out\n" +
+                              "[4] Check next Petition\n" +
+                              "[5] Process next Petition\n" +
+                              "[6] Log out\n" +
                               ">>> "
                              );
 
@@ -224,6 +229,14 @@ namespace Enrollment_System
                         status = false;
                         break;
                     case "4":
+                        stack.Push(ViewNextPetition);
+                        status = false;
+                        break;
+                    case "5":
+                        stack.Push(ProcessPetition);
+                        status = false;
+                        break;
+                    case "6":
                         Console.WriteLine("Logging out of account. . .");
                         stack.Pop();
                         status = false;
@@ -252,7 +265,52 @@ namespace Enrollment_System
             Console.WriteLine(AdminPanel.GetPetition());
             stack.Pop();
         }
+        public void ViewNextPetition()
+        {
+            string next = AdminPanel.PeekNextPetition();
 
+            if (next == null)
+            {
+                Console.WriteLine("No pending petitions.");
+            }
+            else
+            {
+                Console.WriteLine($"Next petition: {next}");
+            }
+
+            stack.Pop();
+        }
+        public void ProcessPetition()
+        {
+            string next = AdminPanel.PeekNextPetition();
+
+            if (next == null)
+            {
+                Console.WriteLine("No pending petitions.");
+                stack.Pop();
+                return;
+            }
+
+            Console.WriteLine($"Next petition: {next}");
+            Console.Write("[A] Accept  [D] Decline  [B] Back\n>>> ");
+            string choice = (Console.ReadLine() ?? "").Trim().ToUpper();
+
+            if (choice == "A")
+            {
+                Console.WriteLine(AdminPanel.Process(true));
+                stack.Pop();
+            }
+            else if (choice == "D")
+            {
+                Console.WriteLine(AdminPanel.Process(false));
+                stack.Pop();
+            }
+            else if (choice == "B")
+            {
+                stack.Pop();
+            }
+            // anything else: nothing popped, so it asks again
+        }
 
 
         public void EnrolledCourses()
@@ -379,82 +437,6 @@ namespace Enrollment_System
         #endregion
 
         #region Student Petition Stuff
-
-
-        // public void StudentPetitionMenu()
-        // {
-        //     Console.WriteLine("\n=== Course Petitions ===");
-        //     Console.Write(
-        //                         "[1] View Courses Open for Petition\n" +
-        //                         "[2] Submit Petition\n" +
-        //                         "[3] Back to Main Menu\n" +
-        //                         ">>> "
-        //                     );
-        //     string userInput = Console.ReadLine() ?? "";
-
-        //     switch (userInput)
-        //     {
-        //         case "1":
-        //             stack.Push(ViewPetitions);
-        //             break;
-        //         case "2":
-        //             stack.Push(SubmitPetitionMenu);
-        //             break;
-        //         case "3":
-        //             stack.Pop();
-        //             break;
-        //         default:
-        //             Console.WriteLine("Invalid input. Please choose 1, 2, or 3.");
-        //             break;
-        //     }
-        // }
-
-        // public void ViewPetitions()
-        // {
-        //     Console.WriteLine("\n=== View Petitions ===");
-        //     if (petitionSystem.petitionCount == 0)
-        //     {
-        //         Console.WriteLine("No petitions submitted yet.");
-        //     }
-        //     else
-        //     {
-        //         for (int i = 0; i < petitionSystem.courseCount; i++)
-        //         {
-        //             if (petitionSystem.courses[i].IsFull() && petitionSystem.courses[i].IsMajor)
-        //             {
-        //                 Console.WriteLine($"  {petitionSystem.courses[i].Code} - {petitionSystem.courses[i].Title}");
-        //             }
-        //         }
-        //     }
-        //     stack.Pop();
-        // }
-
-        // public void SubmitPetitionMenu()
-        // {
-        //     Console.WriteLine("\n=== Submit Petition ===");
-        //     Console.Write("Course code: ");
-        //     string courseCode = Console.ReadLine() ?? "";
-
-        //     Console.Write("ID number: ");
-        //     string studentId = Console.ReadLine() ?? "";
-
-        //     Console.Write("Reason: ");
-        //     string reason = Console.ReadLine() ?? "";
-
-        //     Console.WriteLine("\nSubmit Petition? [Y/N]: ");
-        //     string confirm = Console.ReadLine() ?? "";
-
-        //     if (confirm.Trim().ToUpper() == "Y")
-        //     {
-        //         string result = petitionSystem.SubmitPetition(studentId, courseCode, reason);
-        //         Console.WriteLine(result);
-        //     }
-        //     else
-        //     {
-        //         Console.WriteLine("Petition cancelled.");
-        //     }
-        //     stack.Pop();
-        // }
 
         void StudentPetitionMenu()
         {
