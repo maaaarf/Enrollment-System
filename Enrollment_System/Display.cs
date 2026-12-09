@@ -1,4 +1,5 @@
 using System;
+using System.IO.Compression;
 
 namespace Enrollment_System
 {
@@ -14,6 +15,8 @@ namespace Enrollment_System
         public static EnrollmentSelection enrollment;
         public static PetitionSystem petitionSystem;
 
+        public static AdminPanel Admin;
+
 
 
         public Display(
@@ -22,7 +25,8 @@ namespace Enrollment_System
                         List<Student> student,
                         CourseManager course,
                         EnrollmentSelection enroll,
-                        PetitionSystem petition
+                        PetitionSystem petition,
+                        AdminPanel admin
                       )
         {
             stack = stacks;
@@ -31,6 +35,7 @@ namespace Enrollment_System
             courses = course;
             enrollment = enroll;
             petitionSystem = petition;
+            Admin = admin;
         }
         #endregion
 
@@ -58,28 +63,29 @@ namespace Enrollment_System
                 {
                     keepRunning = false;
                     Console.WriteLine("\n--- Register ---");
-                    Console.Write("Username (3+ chars, no spaces): ");
-                    string username = Console.ReadLine();
-
-                    Console.Write("Password (6+ chars, with uppercase, lowercase, digit, and special character): ");
-                    string password = Console.ReadLine();
-
-                    accmanager.RegisterUser(username, password, out string message);
-                    Console.WriteLine(message);
 
                     string answer = IsStudent();
 
                     if (answer == "student")
                     {
+                        Console.Write("Username (3+ chars, no spaces): ");
+                        string username = Console.ReadLine();
+
+                        Console.Write("Password (6+ chars, with uppercase, lowercase, digit, and special character): ");
+                        string password = Console.ReadLine();
+
+                        accmanager.RegisterUser(username, password, out string message);
+                        Console.WriteLine(message);
+
                         ShowStudentInfoReqs(username);
                     }
                     else if (answer == "admin")
                     {
-                        Console.WriteLine("Admin regist works");
+                        Console.WriteLine("Please login with the admin credentials.");
                     }
                     else
                     {
-                        Console.WriteLine("Something failed in student regist");
+                        Console.WriteLine("Error: Invalid option.");
                     }
                 }
 
@@ -95,33 +101,39 @@ namespace Enrollment_System
 
                     bool Status = accmanager.LoginUser(username, password, out string message);
                     Console.WriteLine(message);
-                    if (Status == true)
+
+                    if (Status == true && username != "admin")
                     {
                         stack.Push(MainMenu);
                         keepRunning = false;
                     }
+                    else if (Status == true && username == "admin")
+                    {
+                        stack.Push(AdminPanelMenu);
+                        keepRunning = false;
+                    }
 
-                }
+                    else if (choice == "3")
+                    {
+                        accmanager.LogoutUser(out string logoutMessage);
+                        Console.WriteLine(logoutMessage);
+                    }
 
-                else if (choice == "3")
-                {
-                    accmanager.LogoutUser(out string logoutMessage);
-                    Console.WriteLine(logoutMessage);
-                }
+                    else if (choice == "4")
+                    {
+                        Console.WriteLine("Program ended.");
+                        stack.Pop();
+                        keepRunning = false;
+                    }
 
-                else if (choice == "4")
-                {
-                    Console.WriteLine("Program ended.");
-                    stack.Pop();
-                    keepRunning = false;
-                }
-
-                else
-                {
-                    Console.WriteLine("Invalid input: Please choose 1, 2, 3, or 4.");
+                    else
+                    {
+                        Console.WriteLine("Invalid input: Please choose 1, 2, 3, or 4.");
+                    }
                 }
             }
         }
+
         #endregion
 
         public void MainMenu()
@@ -180,6 +192,68 @@ namespace Enrollment_System
                 }
             }
         }
+
+        public void AdminPanelMenu()
+        {
+            bool status = true;
+            while (status)
+            {
+                Console.WriteLine("\n=== Admin Panel ===");
+                Console.Write(
+                              "[1] View All Students\n" +
+                              "[2] Remove a Student\n" +
+                              "[3] View All Petitions - DOES NOT WORK. WILL CRASH SYSTEM\n" +
+                              "[4] Log out\n" +
+                              ">>> "
+                             );
+
+                object userInput = Console.ReadLine();
+
+                switch (userInput)
+                {
+                    case "1":
+                        stack.Push(ViewStudents);
+                        status = false;
+                        break;
+                    case "2":
+                        stack.Push(RemoveStudent);
+                        status = false;
+                        break;
+                    case "3":
+                        stack.Push(ViewAllPetitions);
+                        status = false;
+                        break;
+                    case "4":
+                        Console.WriteLine("Logging out of account. . .");
+                        stack.Pop();
+                        status = false;
+                        break;
+
+                }
+            }
+        }
+
+        public void ViewStudents()
+        {
+            Console.WriteLine(AdminPanel.DisplayAllStudents());
+            stack.Pop();
+        }
+
+        public void RemoveStudent()
+        {
+            Console.Write("Please enter the student's full name\n>>> ");
+            string studentToBeRemoved = Console.ReadLine().Trim();
+            Console.WriteLine(AdminPanel.RemoveAStudent(studentToBeRemoved));
+            stack.Pop();
+        }
+
+        public void ViewAllPetitions()
+        {
+            Console.WriteLine(AdminPanel.GetPetition());
+            stack.Pop();
+        }
+
+
 
         public void EnrolledCourses()
         {
@@ -242,7 +316,7 @@ namespace Enrollment_System
             string name = Inputs.AskName();
 
             int id = DisplayHelperFunctions.ForceCorrectID();
-            
+
             string program = Inputs.AskProgram();
 
             Student s = new Student(name, id, program);

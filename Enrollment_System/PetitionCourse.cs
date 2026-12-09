@@ -112,8 +112,11 @@ public class PetitionSystem
 
     // Returns all petitions as one-liners ("code - Id - reason"), one per line, without printing.
     // Pass in the petition list and how many are stored.
-    public string GetPetitionLines(Petition[] petitionList, int total)
+    public string GetPetitionLines()
     {
+        Petition[] petitionList = new Petition[200]; // I have no idea what I did here but I js put 200
+        int total = 0;
+        
         if (total == 0)
         {
             return "No petitions submitted yet.";
