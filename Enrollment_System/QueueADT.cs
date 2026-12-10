@@ -9,7 +9,7 @@ public class QueueADT<T> // this is a circular queue
     
     public QueueADT()
     {
-        items = new T[3];
+        items = new T[50];
         rear = -1;
         front = 0; 
         count = 0;
