@@ -25,8 +25,6 @@ namespace Enrollment_System
             CourseManager.CourseLoader();
 
             stack.Push(() => display.LoginMain());
-            Console.WriteLine("Initial stack count: " + stack.Count());
-
             while (stack.IsEmpty() == false)
             {
                 stack.Peek().Invoke();
