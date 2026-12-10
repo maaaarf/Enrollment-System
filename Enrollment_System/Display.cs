@@ -51,6 +51,8 @@ namespace Enrollment_System
 
             while (keepRunning)
             {
+                Console.WriteLine("\n=== BeSHARP ===");
+
                 Console.WriteLine("\n=== Account System ===");
                 string status = accmanager.ActiveUser ?? "Guest";
                 Console.WriteLine($"Current User: {status}");
@@ -390,7 +392,6 @@ namespace Enrollment_System
 
             Student s = new Student(name, id, program);
             s.Username = username;
-            Console.WriteLine(s.Username);
             students.Add(s);
         }
 
